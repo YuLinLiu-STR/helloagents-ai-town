@@ -2,7 +2,7 @@
 
 ## 测试环境
 
-- 操作系统：Windows 11（Git Bash 环境，工作区 `C:\Users\Lenovo\WorkBuddy\2026-12-20-20-54-03`）
+- 操作系统：Windows 11（Git Bash 环境，工作区 `<workspace>`）
 - Godot 版本：4.8.stable.official.6b1d9928d（Compatibility / OpenGL 3.3，NVIDIA GeForce RTX 5060 Laptop GPU 窗口运行；Web 导出为单线程 WebGL2）
 - Python 版本：3.12.10（venv：FastAPI 0.115.6 / SQLAlchemy 2.0.36 / aiosqlite 0.20.0 / pydantic 2.10.4 / hello-agents 1.0.0 / pytest 8.3.4 / pytest-asyncio 0.25.0）
 - 浏览器版本：Google Chrome（无头模式 `--headless=new` + `--use-angle=swiftshader --enable-unsafe-swiftshader`，通过 Chrome DevTools Protocol 驱动，WebGL 2.0）
