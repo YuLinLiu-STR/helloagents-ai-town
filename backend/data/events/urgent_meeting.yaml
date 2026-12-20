@@ -1,0 +1,27 @@
+id: urgent_meeting
+name: 紧急会议
+icon: meeting
+duration_minutes: 30
+cooldown_days: 1
+weight: 8
+conditions:
+  min_hour: 9
+  max_hour: 17
+  weekdays:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+effects:
+  meeting_room_busy: true
+npc_reactions:
+  zero: attend_meeting
+  chen: attend_meeting
+  rain: attend_meeting
+  m07: attend_meeting
+announcement: NEON TECH 临时召开紧急会议，项目组成员请前往会议室。
+news:
+  category: 科技
+  title: NEON TECH 召开紧急项目会议
+  summary: 产品与技术团队临时开会讨论上线计划。

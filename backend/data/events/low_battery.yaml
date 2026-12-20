@@ -1,0 +1,19 @@
+id: low_battery
+name: 机器人电量不足
+icon: battery
+duration_minutes: 30
+cooldown_days: 1
+weight: 6
+conditions:
+  min_hour: 8
+  max_hour: 22
+effects:
+  m07_low_battery: true
+npc_reactions:
+  m07: charge
+  zero: inspect_robot
+announcement: M-07 的电量低于 15%，正在前往最近的充电点。
+news:
+  category: 科技
+  title: M-07 电量告急
+  summary: 服务机器人 M-07 临时返回充电点补充电量。

@@ -1,0 +1,26 @@
+id: coffee_broken
+name: 咖啡机故障
+icon: coffee
+duration_minutes: 40
+cooldown_days: 1
+weight: 10
+conditions:
+  min_hour: 8
+  max_hour: 21
+  weather:
+  - clear
+  - cloudy
+  - light_rain
+  - heavy_rain
+effects:
+  coffee_disabled: true
+npc_reactions:
+  zero: drink_coffee
+  summer: repair_coffee
+  m07: repair_coffee
+  rain: drink_coffee
+announcement: 咖啡厅的咖啡机似乎出了点故障，正在等待维修。
+news:
+  category: 生活
+  title: 猫咪咖啡厅咖啡机故障
+  summary: 咖啡机短暂罢工，夏葵与 M-07 正在抢修。

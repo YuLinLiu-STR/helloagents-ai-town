@@ -1,0 +1,9 @@
+# 本机已有 Nginx / 宝塔 / 其他服务占用 80/443 时使用：
+#   docker compose -f compose.yaml -f compose.local.yaml up -d --build
+# 仅监听 127.0.0.1:18080，由宿主机现有反向代理接入，不覆盖现有服务配置。
+services:
+  web:
+    ports:
+      - "127.0.0.1:18080:80"
+    environment:
+      SITE_ADDRESS: ":80"

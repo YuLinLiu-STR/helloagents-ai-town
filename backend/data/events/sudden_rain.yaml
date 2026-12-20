@@ -1,0 +1,25 @@
+id: sudden_rain
+name: 突然下雨
+icon: rain
+duration_minutes: 60
+cooldown_days: 1
+weight: 9
+conditions:
+  min_hour: 6
+  max_hour: 23
+  weather:
+  - clear
+  - cloudy
+effects:
+  weather_override: light_rain
+  wet_ground: true
+npc_reactions:
+  pixel: find_shelter
+  rain: observe_rain
+  summer: find_shelter
+  m07: find_shelter
+announcement: 气象提示：小镇上空云层聚集，开始下起小雨。
+news:
+  category: 城市
+  title: 小镇迎来短时降雨
+  summary: 气象站提醒居民外出记得带伞。

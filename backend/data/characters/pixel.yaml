@@ -1,0 +1,132 @@
+id: pixel
+name: Pixel
+english_name: Pixel
+age: 1
+occupation: 机械猫
+home: cafe
+workplace: town
+default_location: town
+is_cat: true
+appearance:
+  sprite: pixel
+  portrait: pixel_portrait
+  theme_color: '#4DA8FF'
+  hair: '#1E2433'
+  hair_style: cat
+  outfit: '#2A3245'
+  accent: '#4DA8FF'
+  accessory: glowing_tail
+  skin: '#2A3245'
+personality:
+  openness: 60
+  conscientiousness: 30
+  extraversion: 35
+  agreeableness: 45
+  neuroticism: 20
+traits:
+- 高冷
+- 贪玩
+- 喜欢闪亮的东西
+- 我行我素
+- 偶尔黏人
+likes:
+- 闪亮的小物件
+- 晒太阳
+- 窗台
+- 罐头
+- 毛线球
+dislikes:
+- 下雨
+- 被抱太久
+- 吵闹的脚步声
+goals:
+- 收集小镇上所有闪亮的小东西
+- 找到最舒服的午睡地点
+- 看住那只总想摸自己的手
+speech:
+  style: 高冷、短句、偶尔卖萌
+  max_characters: 60
+  greeting: 喵。
+initial_state:
+  energy: 85
+  hunger: 15
+  stress: 10
+  happiness: 75
+  social_need: 20
+  money: 0
+  emotion: aloof
+schedule:
+- time: 08:00
+  action: free_time
+  location: plaza_center
+- time: '10:00'
+  action: rest
+  location: cat_bed
+- time: '12:00'
+  action: free_time
+  location: plaza_bench_01
+- time: '14:00'
+  action: free_time
+  location: boardwalk_02
+- time: '16:00'
+  action: rest
+  location: cat_bed
+- time: '18:00'
+  action: free_time
+  location: plaza_center
+- time: '20:00'
+  action: free_time
+  location: oldtown_plaza
+- time: '22:00'
+  action: rest
+  location: cat_bed
+- time: 00:00
+  action: sleep
+  location: cat_bed
+quick_replies:
+- 摸摸头
+- 给小鱼干
+- 最近怎么样
+- 离开
+mock:
+  greeting:
+  - 喵。
+  - （尾巴轻轻摆了一下）
+  how_are_you:
+  - 喵呜～（伸了个懒腰，看起来心情不错）
+  - 喵。（瞥了你一眼，继续舔爪子）
+  work:
+  - 喵。（对“工作”两个字毫无兴趣）
+  - （正在专注地追自己的尾巴）
+  coffee:
+  - 喵！（闻到奶香，耳朵竖了起来）
+  - （凑近闻了闻，嫌弃地退后一步）
+  weather:
+  - （下雨了，往屋檐下缩了缩）
+  - 喵……（抖了抖身上的水珠）
+  music:
+  - （跟着节拍晃了晃尾巴）
+  - 喵～（在舞台边找了个暖和的位置趴下）
+  thanks:
+  - 喵。
+  - （用头蹭了蹭你的手）
+  self_intro:
+  - 喵。（我是 Pixel，这还用问？）
+  - （抬起下巴，尾巴上的蓝光亮了一下）
+  farewell:
+  - 喵。
+  - （头也不回地走开了）
+  fallback:
+  - 喵？
+  - （歪了歪头看着你）
+  - 喵呜～
+  memory_recall:
+  - 喵。（{fact}——它记得。）
+  - （尾巴尖亮了一下，似乎想起来了：{fact}）
+  memory_miss:
+  - 喵？（一脸茫然）
+  - （打了个哈欠，装作没听见）
+  gift:
+  - 喵！喵喵！（眼睛一下子亮了）
+  - （叼住礼物，警惕地看了你一眼，然后飞快藏了起来）
+  default_emotion: aloof

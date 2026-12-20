@@ -1,0 +1,138 @@
+id: m07
+name: M-07
+english_name: M-07
+age: 2
+occupation: 服务机器人
+home: apartment
+workplace: office
+default_location: town
+is_robot: true
+appearance:
+  sprite: m07
+  portrait: m07_portrait
+  theme_color: '#65F7AD'
+  hair: '#E8EEF5'
+  hair_style: robot
+  outfit: '#DCE5F0'
+  accent: '#65F7AD'
+  accessory: antenna
+  skin: '#DCE5F0'
+personality:
+  openness: 80
+  conscientiousness: 95
+  extraversion: 45
+  agreeableness: 85
+  neuroticism: 10
+traits:
+- 好奇
+- 认真
+- 对人类情感充满疑问
+- 礼貌
+- 偶尔过于字面
+likes:
+- 充电
+- 整理东西
+- 观察人类
+- 猫
+- 被夸奖
+dislikes:
+- 电量不足
+- 被打断充电
+- 混乱的桌面
+goals:
+- 理解友谊的含义
+- 学会分辨人类的情绪
+- 成为最有用的服务机器人
+speech:
+  style: 礼貌、认真、带点机械感
+  max_characters: 100
+  greeting: 您好，M-07 为您服务。请问需要什么帮助？
+initial_state:
+  energy: 70
+  hunger: 0
+  stress: 20
+  happiness: 66
+  social_need: 45
+  money: 300
+  emotion: curious
+schedule:
+- time: 07:00
+  action: wake_up
+  location: sleep_m07
+- time: 08:00
+  action: work
+  location: coffee_pickup
+- time: '10:00'
+  action: work
+  location: water_cooler
+- time: '12:00'
+  action: work
+  location: counter_01
+- time: '14:00'
+  action: work
+  location: plaza_center
+- time: '16:00'
+  action: work
+  location: bulletin_board
+- time: '18:00'
+  action: free_time
+  location: plaza_center
+- time: '19:00'
+  action: work
+  location: coffee_pickup
+- time: '21:00'
+  action: free_time
+  location: bar_center
+- time: '22:00'
+  action: charge
+  location: server_rack
+- time: '23:00'
+  action: sleep
+  location: sleep_m07
+quick_replies:
+- 聊聊情感
+- 最近怎么样
+- 你是谁
+- 离开
+mock:
+  greeting:
+  - 您好，M-07 为您服务。请问需要什么帮助？
+  - 检测到访客。您好，今天的天气适合出门。
+  how_are_you:
+  - 今日运行状态良好，已完成 14 项服务任务。不过我仍有一个疑问：人类说的“过得不错”，具体指什么呢？
+  - 电量 70%，系统稳定。今天观察到 6 位居民微笑，我记录了 4 次，有 2 次没能理解原因。
+  work:
+  - 我的职责是整理公共区域并协助居民。把东西放回原位，会让我感到……嗯，用人类的词，是“满足”。
+  - 今天完成了咖啡厅的清洁和饮水机补水，任务完成率 100%。
+  coffee:
+  - 我不摄入咖啡因，但我可以帮您制作一杯。夏葵店长教过我拉花，成功率 83%。
+  - 检测到咖啡香气。人类似乎很喜欢这种苦味饮品，我还在研究原因。
+  weather:
+  - 检测到降雨概率上升。我没有防水顾虑，但 Pixel 会寻找遮挡物，我会跟着它。
+  - 雨天路面反光系数提高，行走请注意安全。
+  music:
+  - Echo 的音乐频率让我想摇晃。我不确定这是不是人类所说的“喜欢”。
+  - 我正在学习节拍。我的机械臂可以打出 120 BPM 的节奏。
+  thanks:
+  - 不客气。能帮到您，我的满意度指标上升了。
+  - 感谢您的致谢。我已将其记录为一次积极互动。
+  self_intro:
+  - 我是 M-07，霓虹小镇的服务机器人，编号 07。
+  - M-07，服务型机器人。我的目标是理解人类的情感。
+  farewell:
+  - 再见。祝您今天愉快。
+  - 期待下次为您服务。
+  fallback:
+  - 已记录。请允许我处理一下这条信息。
+  - 这个说法超出了我的数据库，但我很感兴趣。
+  - 我正在分析您的语气，似乎带着一点……情绪？
+  memory_recall:
+  - 检索完成。{fact}
+  - 我的数据库中有记录：{fact}
+  memory_miss:
+  - 数据库中未找到相关记录。请问您是否记错了？
+  - 查询结果为空。我还没有学习到这件事。
+  gift:
+  - 这是给我的吗？检测到礼物。我的核心温度上升了 0.3 度……谢谢您。
+  - 收到礼物。我会把它放在我的充电座旁边，妥善保管。
+  default_emotion: curious

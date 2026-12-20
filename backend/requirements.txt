@@ -1,0 +1,11 @@
+# NEON TOWN 后端运行依赖（版本经过本机 Python 3.12 实测）
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+SQLAlchemy==2.0.36
+aiosqlite==0.20.0
+httpx==0.28.1
+PyYAML==6.0.2
+hello-agents==1.0.0
+websockets==17.4

@@ -1,0 +1,22 @@
+id: power_outage
+name: 区域停电
+icon: power
+duration_minutes: 15
+cooldown_days: 2
+weight: 5
+conditions:
+  min_hour: 19
+  max_hour: 23
+effects:
+  lighting_multiplier: 0.35
+  disable_neon: true
+npc_reactions:
+  zero: inspect_server
+  summer: turn_on_emergency_light
+  m07: find_charging_station
+  pixel: find_shelter
+announcement: 检测到区域性供电异常。
+news:
+  category: 城市
+  title: 旧城区出现短暂供电异常
+  summary: 部分霓虹灯短暂熄灭，随后恢复正常。

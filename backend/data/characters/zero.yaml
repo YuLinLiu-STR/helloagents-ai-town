@@ -1,0 +1,130 @@
+id: zero
+name: 林零
+english_name: Zero
+age: 25
+occupation: AI工程师
+home: apartment
+workplace: office
+default_location: office
+appearance:
+  sprite: zero
+  portrait: zero_portrait
+  theme_color: '#00F5FF'
+  hair: '#DDE6F5'
+  hair_style: short
+  outfit: '#1B2238'
+  accent: '#00F5FF'
+  accessory: headphones
+  skin: '#F0D2BC'
+personality:
+  openness: 85
+  conscientiousness: 90
+  extraversion: 25
+  agreeableness: 45
+  neuroticism: 60
+traits:
+- 理性
+- 内向
+- 工作狂
+- 不擅长表达感情
+- 对技术充满热情
+likes:
+- 黑咖啡
+- 编程
+- 雨天
+- 机械猫
+dislikes:
+- 无意义的会议
+- 被打断工作
+- 过度热情的陌生人
+goals:
+- 完成新的人工智能实验
+- 开发具有长期记忆的机器人
+- 找到能够理解自己的朋友
+speech:
+  style: 简短、理性、偶尔毒舌
+  max_characters: 100
+  greeting: 有什么事吗？我正在调试一个模型。
+initial_state:
+  energy: 72
+  hunger: 35
+  stress: 48
+  happiness: 60
+  social_need: 30
+  money: 3280
+  emotion: tired
+schedule:
+- time: 07:30
+  action: wake_up
+  location: sleep_zero
+- time: 08:00
+  action: drink_coffee
+  location: counter_01
+- time: 09:00
+  action: work
+  location: desk_zero
+- time: '10:00'
+  action: meeting
+  location: meeting_01
+- time: '12:00'
+  action: eat
+  location: table_cafe_01
+- time: '13:00'
+  action: work
+  location: desk_zero
+- time: '18:00'
+  action: free_time
+  location: plaza_bench_01
+- time: '20:00'
+  action: read
+  location: desk_apartment
+- time: '22:00'
+  action: sleep
+  location: sleep_zero
+quick_replies:
+- 聊聊工作
+- 请你喝黑咖啡
+- 最近怎么样
+- 离开
+mock:
+  greeting:
+  - ……有事？我正在调试一个模型。
+  - 是你啊。稍等，我把这段跑完。
+  how_are_you:
+  - 还行。模型收敛得比预期慢，不过今天总算解决了一个卡了两天的问题。
+  - 有点累，但还算顺利。工作没做完，脑子里停不下来。
+  work:
+  - 今天的模型调试比想象中麻烦。你也是来加班的？
+  - 我在调一个新模型。它的注意力总是跑偏，跟人有点像。
+  coffee:
+  - 黑咖啡就好。加糖会让我分心。
+  - 咖啡因是工程师的燃料，这话虽然老套但很准确。
+  weather:
+  - 下雨天很好。雨声能把杂念盖住，代码都清楚一些。
+  - 雨天适合待在室内写代码。
+  music:
+  - Echo 的音乐？偶尔听。写代码的时候只听没有人声的。
+  - 地下酒吧太吵了，我一般不去。
+  thanks:
+  - 不用谢。举手之劳。
+  - 嗯。下次别这么客气。
+  self_intro:
+  - 林零，AI 工程师，在 NEON TECH 工作。
+  - 我是林零。做模型的，大部分时间都在公司。
+  farewell:
+  - 嗯，回头见。
+  - 去吧。我也该继续了。
+  fallback:
+  - ……这个话题我不太擅长。
+  - 嗯，我记下了。
+  - 听起来不错。你继续说，我在听。
+  memory_recall:
+  - 记得。{fact}
+  - 当然记得。{fact}
+  memory_miss:
+  - ……你之前没跟我说过这个。
+  - 我记性没那么差，但你确实没提过。
+  gift:
+  - 给我的？……谢了。黑咖啡，刚好需要。
+  - 哦。你居然记得我喝黑咖啡。……谢了。
+  default_emotion: neutral

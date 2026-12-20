@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/smoke.db*
+
+# 环境变量（绝不提交真实密钥）
+.env
+.env.*
+!.env.example
+
+# Godot
+helloagents-ai-town/.godot/
+*.translation
+
+# 构建产物
+build/web/*
+!build/web/.gitkeep
+dist/
+backups/
+
+# 本地代理/会话数据
+.workbuddy/
+
+# 系统
+.DS_Store
+Thumbs.db

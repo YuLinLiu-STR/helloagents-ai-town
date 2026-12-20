@@ -1,0 +1,36 @@
+{$SITE_ADDRESS} {
+
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options SAMEORIGIN
+    }
+
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    handle /ws/* {
+        reverse_proxy backend:8000
+    }
+
+    handle {
+        root * /srv
+
+        @wasm path *.wasm
+        header @wasm Content-Type application/wasm
+
+        @pck path *.pck
+        header @pck Content-Type application/octet-stream
+
+        @html path / *.html
+        header @html Cache-Control "no-cache"
+
+        @assets path *.wasm *.pck *.js
+        header @assets Cache-Control "public, max-age=3600, must-revalidate"
+
+        file_server
+    }
+}

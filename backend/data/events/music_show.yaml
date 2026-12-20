@@ -1,0 +1,25 @@
+id: music_show
+name: 酒吧演出
+icon: music
+duration_minutes: 50
+cooldown_days: 1
+weight: 10
+conditions:
+  min_hour: 19
+  max_hour: 23
+  weather:
+  - clear
+  - cloudy
+  - light_rain
+effects:
+  bar_show: true
+npc_reactions:
+  echo: play_music
+  summer: watch_show
+  rain: watch_show
+  m07: watch_show
+announcement: 今晚 MOON 酒吧有 Echo 的现场演出，灯光已经亮起来了。
+news:
+  category: 活动
+  title: Echo 今晚在 MOON 酒吧演出
+  summary: 地下音乐人 Echo 带来全新的合成器现场。

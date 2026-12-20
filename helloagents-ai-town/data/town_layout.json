@@ -1,0 +1,1900 @@
+{
+ "tile_size": 32,
+ "town_size": [
+  2048,
+  1536
+ ],
+ "buildings": [
+  {
+   "id": "apartment",
+   "name": "居民公寓",
+   "en": "APARTMENT",
+   "rect": [
+    128,
+    96,
+    416,
+    352
+   ],
+   "door": [
+    272,
+    352
+   ],
+   "available": true,
+   "target_scene": "apartment",
+   "sign": "公寓",
+   "sign_color": "#FFD166",
+   "accent": "#5B6FA8",
+   "style": "apartment"
+  },
+  {
+   "id": "ai_lab",
+   "name": "AI研究中心",
+   "en": "AI LAB",
+   "rect": [
+    576,
+    96,
+    928,
+    352
+   ],
+   "door": [
+    752,
+    352
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "AI LAB",
+   "sign_color": "#A66CFF",
+   "accent": "#6C5CE7",
+   "style": "lab"
+  },
+  {
+   "id": "office",
+   "name": "NEON TECH 科技公司",
+   "en": "NEON TECH",
+   "rect": [
+    1184,
+    64,
+    1600,
+    384
+   ],
+   "door": [
+    1392,
+    384
+   ],
+   "available": true,
+   "target_scene": "office",
+   "sign": "NEON TECH",
+   "sign_color": "#00F5FF",
+   "accent": "#2E4A7D",
+   "style": "office"
+  },
+  {
+   "id": "clinic",
+   "name": "赛博诊所",
+   "en": "CLINIC",
+   "rect": [
+    128,
+    544,
+    384,
+    768
+   ],
+   "door": [
+    256,
+    768
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "CLINIC",
+   "sign_color": "#65F7AD",
+   "accent": "#2F6F6A",
+   "style": "clinic"
+  },
+  {
+   "id": "cafe",
+   "name": "猫咪咖啡厅",
+   "en": "CAT CAFE",
+   "rect": [
+    1216,
+    544,
+    1600,
+    768
+   ],
+   "door": [
+    1408,
+    768
+   ],
+   "available": true,
+   "target_scene": "cafe",
+   "sign": "CAT CAFE",
+   "sign_color": "#FFD166",
+   "accent": "#B45F4D",
+   "style": "cafe"
+  },
+  {
+   "id": "store",
+   "name": "便利商店",
+   "en": "24H STORE",
+   "rect": [
+    128,
+    992,
+    384,
+    1216
+   ],
+   "door": [
+    256,
+    1216
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "24H",
+   "sign_color": "#65F7AD",
+   "accent": "#3B7D5E",
+   "style": "store"
+  },
+  {
+   "id": "bar",
+   "name": "MOON 地下酒吧",
+   "en": "MOON BAR",
+   "rect": [
+    608,
+    992,
+    992,
+    1216
+   ],
+   "door": [
+    800,
+    1216
+   ],
+   "available": true,
+   "target_scene": "bar",
+   "sign": "MOON BAR",
+   "sign_color": "#FF4FA3",
+   "accent": "#4B2E6B",
+   "style": "bar"
+  },
+  {
+   "id": "repair",
+   "name": "机械维修店",
+   "en": "REPAIR",
+   "rect": [
+    1280,
+    992,
+    1600,
+    1216
+   ],
+   "door": [
+    1440,
+    1216
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "REPAIR",
+   "sign_color": "#FFD166",
+   "accent": "#6B5A3E",
+   "style": "repair"
+  },
+  {
+   "id": "metro",
+   "name": "地铁车站",
+   "en": "METRO",
+   "rect": [
+    256,
+    1440,
+    608,
+    1536
+   ],
+   "door": [
+    432,
+    1440
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "METRO",
+   "sign_color": "#00F5FF",
+   "accent": "#3A4A6B",
+   "style": "metro"
+  },
+  {
+   "id": "oldtown",
+   "name": "旧城区",
+   "en": "OLD TOWN",
+   "rect": [
+    1088,
+    1440,
+    1760,
+    1536
+   ],
+   "door": [
+    1424,
+    1440
+   ],
+   "available": false,
+   "target_scene": null,
+   "sign": "OLD TOWN",
+   "sign_color": "#FFB86B",
+   "accent": "#5A4A5E",
+   "style": "oldtown"
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    272,
+    300
+   ],
+   "color": "#FFD166",
+   "scale": 1.6
+  },
+  {
+   "pos": [
+    200,
+    210
+   ],
+   "color": "#FFD166",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    350,
+    210
+   ],
+   "color": "#FFD166",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    700,
+    210
+   ],
+   "color": "#A66CFF",
+   "scale": 1.6
+  },
+  {
+   "pos": [
+    820,
+    250
+   ],
+   "color": "#A66CFF",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    1300,
+    200
+   ],
+   "color": "#00F5FF",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1480,
+    200
+   ],
+   "color": "#00F5FF",
+   "scale": 1.4
+  },
+  {
+   "pos": [
+    1392,
+    300
+   ],
+   "color": "#00F5FF",
+   "scale": 1.3
+  },
+  {
+   "pos": [
+    220,
+    660
+   ],
+   "color": "#65F7AD",
+   "scale": 1.4
+  },
+  {
+   "pos": [
+    330,
+    620
+   ],
+   "color": "#65F7AD",
+   "scale": 1.1
+  },
+  {
+   "pos": [
+    1340,
+    660
+   ],
+   "color": "#FFD166",
+   "scale": 1.6
+  },
+  {
+   "pos": [
+    1500,
+    640
+   ],
+   "color": "#FFD166",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    200,
+    1100
+   ],
+   "color": "#65F7AD",
+   "scale": 1.3
+  },
+  {
+   "pos": [
+    330,
+    1080
+   ],
+   "color": "#65F7AD",
+   "scale": 1.1
+  },
+  {
+   "pos": [
+    760,
+    1090
+   ],
+   "color": "#FF4FA3",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    900,
+    1100
+   ],
+   "color": "#FF4FA3",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    1340,
+    1090
+   ],
+   "color": "#FFD166",
+   "scale": 1.3
+  },
+  {
+   "pos": [
+    1500,
+    1080
+   ],
+   "color": "#FFD166",
+   "scale": 1.1
+  },
+  {
+   "pos": [
+    432,
+    1490
+   ],
+   "color": "#00F5FF",
+   "scale": 1.5
+  },
+  {
+   "pos": [
+    1300,
+    1490
+   ],
+   "color": "#FFB86B",
+   "scale": 1.2
+  },
+  {
+   "pos": [
+    1600,
+    1480
+   ],
+   "color": "#FFB86B",
+   "scale": 1.1
+  },
+  {
+   "pos": [
+    180,
+    500
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    520,
+    500
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    980,
+    500
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1700,
+    500
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    420,
+    900
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    900,
+    900
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1200,
+    900
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1680,
+    900
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    300,
+    1300
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1100,
+    1300
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  },
+  {
+   "pos": [
+    1650,
+    1300
+   ],
+   "color": "#FFD166",
+   "scale": 1.8
+  }
+ ],
+ "scenes": {
+  "town": {
+   "id": "town",
+   "name": "霓虹小镇 · 主街",
+   "indoor": false,
+   "size": [
+    2048,
+    1536
+   ],
+   "image": "assets/tilesets/town_bg.png",
+   "wall_h": 0,
+   "walk": [
+    [
+     64,
+     352,
+     2016,
+     544
+    ],
+    [
+     512,
+     512,
+     1056,
+     800
+    ],
+    [
+     64,
+     768,
+     2016,
+     992
+    ],
+    [
+     64,
+     1216,
+     2016,
+     1280
+    ],
+    [
+     640,
+     1216,
+     800,
+     1408
+    ],
+    [
+     1408,
+     1216,
+     1568,
+     1408
+    ],
+    [
+     64,
+     1376,
+     2016,
+     1440
+    ],
+    [
+     32,
+     352,
+     128,
+     1440
+    ],
+    [
+     1920,
+     352,
+     2016,
+     1440
+    ]
+   ],
+   "blockers": [
+    [
+     752,
+     636,
+     816,
+     708
+    ],
+    [
+     676,
+     712,
+     732,
+     748
+    ],
+    [
+     840,
+     712,
+     896,
+     748
+    ]
+   ],
+   "spots": [
+    {
+     "id": "apartment_front",
+     "name": "公寓门口",
+     "pos": [
+      272,
+      404
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "ai_lab_front",
+     "name": "AI研究中心门口",
+     "pos": [
+      752,
+      404
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "office_front",
+     "name": "NEON TECH 门口",
+     "pos": [
+      1392,
+      436
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "clinic_front",
+     "name": "诊所门口",
+     "pos": [
+      256,
+      812
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "cafe_front",
+     "name": "猫咪咖啡厅门口",
+     "pos": [
+      1408,
+      812
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "store_front",
+     "name": "便利商店门口",
+     "pos": [
+      256,
+      1256
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "bar_front",
+     "name": "MOON 酒吧门口",
+     "pos": [
+      800,
+      1256
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "repair_front",
+     "name": "维修店门口",
+     "pos": [
+      1440,
+      1256
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "metro_front",
+     "name": "地铁站门口",
+     "pos": [
+      432,
+      1412
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "oldtown_front",
+     "name": "旧城区入口",
+     "pos": [
+      1424,
+      1412
+     ],
+     "tags": [
+      "door"
+     ]
+    },
+    {
+     "id": "plaza_center",
+     "name": "中央广场",
+     "pos": [
+      784,
+      772
+     ],
+     "tags": [
+      "social",
+      "wander"
+     ]
+    },
+    {
+     "id": "plaza_bench_01",
+     "name": "广场长椅",
+     "pos": [
+      704,
+      772
+     ],
+     "tags": [
+      "sit",
+      "wander",
+      "social"
+     ]
+    },
+    {
+     "id": "plaza_bench_02",
+     "name": "广场长椅",
+     "pos": [
+      868,
+      772
+     ],
+     "tags": [
+      "sit",
+      "wander",
+      "social"
+     ]
+    },
+    {
+     "id": "north_street_01",
+     "name": "北部商业街",
+     "pos": [
+      600,
+      452
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "north_street_02",
+     "name": "北部商业街",
+     "pos": [
+      1100,
+      452
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "main_street_01",
+     "name": "霓虹主干道",
+     "pos": [
+      1010,
+      860
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "main_street_02",
+     "name": "霓虹主干道",
+     "pos": [
+      500,
+      860
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "boardwalk_01",
+     "name": "滨河步道",
+     "pos": [
+      500,
+      1248
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "boardwalk_02",
+     "name": "滨河步道",
+     "pos": [
+      1040,
+      1248
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "canal_bridge_01",
+     "name": "运河桥",
+     "pos": [
+      704,
+      1320
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "canal_bridge_02",
+     "name": "运河桥",
+     "pos": [
+      1472,
+      1320
+     ],
+     "tags": [
+      "wander"
+     ]
+    },
+    {
+     "id": "oldtown_plaza",
+     "name": "旧城区广场",
+     "pos": [
+      1300,
+      1412
+     ],
+     "tags": [
+      "wander"
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "id": "door_apartment",
+     "name": "居民公寓",
+     "target_scene": "apartment",
+     "target_spot": "apartment_exit",
+     "pos": [
+      272,
+      352
+     ],
+     "rect": [
+      240,
+      330,
+      304,
+      360
+     ],
+     "available": true
+    },
+    {
+     "id": "door_office",
+     "name": "NEON TECH",
+     "target_scene": "office",
+     "target_spot": "office_exit",
+     "pos": [
+      1392,
+      384
+     ],
+     "rect": [
+      1360,
+      360,
+      1424,
+      392
+     ],
+     "available": true
+    },
+    {
+     "id": "door_cafe",
+     "name": "猫咪咖啡厅",
+     "target_scene": "cafe",
+     "target_spot": "cafe_exit",
+     "pos": [
+      1408,
+      768
+     ],
+     "rect": [
+      1376,
+      744,
+      1440,
+      776
+     ],
+     "available": true
+    },
+    {
+     "id": "door_bar",
+     "name": "MOON 酒吧",
+     "target_scene": "bar",
+     "target_spot": "bar_exit",
+     "pos": [
+      800,
+      1216
+     ],
+     "rect": [
+      768,
+      1192,
+      832,
+      1224
+     ],
+     "available": true
+    },
+    {
+     "id": "door_ai_lab",
+     "name": "AI研究中心",
+     "target_scene": null,
+     "target_spot": null,
+     "pos": [
+      752,
+      352
+     ],
+     "rect": [
+      720,
+      328,
+      784,
+      360
+     ],
+     "available": false
+    },
+    {
+     "id": "door_clinic",
+     "name": "赛博诊所",
+     "target_scene": null,
+     "target_spot": null,
+     "pos": [
+      256,
+      768
+     ],
+     "rect": [
+      224,
+      744,
+      288,
+      776
+     ],
+     "available": false
+    },
+    {
+     "id": "door_store",
+     "name": "便利商店",
+     "target_scene": null,
+     "target_spot": null,
+     "pos": [
+      256,
+      1216
+     ],
+     "rect": [
+      224,
+      1192,
+      288,
+      1224
+     ],
+     "available": false
+    },
+    {
+     "id": "door_repair",
+     "name": "机械维修店",
+     "target_scene": null,
+     "target_spot": null,
+     "pos": [
+      1440,
+      1216
+     ],
+     "rect": [
+      1408,
+      1192,
+      1472,
+      1224
+     ],
+     "available": false
+    },
+    {
+     "id": "door_metro",
+     "name": "地铁车站",
+     "target_scene": null,
+     "target_spot": null,
+     "pos": [
+      432,
+      1440
+     ],
+     "rect": [
+      400,
+      1416,
+      464,
+      1444
+     ],
+     "available": false
+    }
+   ],
+   "spawn": [
+    784,
+    836
+   ]
+  },
+  "office": {
+   "id": "office",
+   "name": "NEON TECH 科技公司",
+   "indoor": true,
+   "size": [
+    960,
+    640
+   ],
+   "image": "assets/tilesets/office_bg.png",
+   "wall_h": 112,
+   "walk": [
+    [
+     32,
+     120,
+     928,
+     632
+    ]
+   ],
+   "blockers": [
+    [
+     48,
+     124,
+     176,
+     232
+    ],
+    [
+     620,
+     150,
+     900,
+     270
+    ],
+    [
+     64,
+     340,
+     240,
+     412
+    ],
+    [
+     280,
+     340,
+     456,
+     412
+    ],
+    [
+     496,
+     340,
+     672,
+     412
+    ],
+    [
+     712,
+     340,
+     888,
+     412
+    ],
+    [
+     700,
+     500,
+     900,
+     560
+    ],
+    [
+     600,
+     480,
+     660,
+     548
+    ],
+    [
+     552,
+     486,
+     592,
+     540
+    ],
+    [
+     640,
+     596,
+     720,
+     624
+    ],
+    [
+     100,
+     598,
+     180,
+     624
+    ],
+    [
+     400,
+     590,
+     436,
+     624
+    ]
+   ],
+   "spots": [
+    {
+     "id": "office_exit",
+     "name": "公司大门",
+     "pos": [
+      480,
+      600
+     ],
+     "tags": [
+      "door",
+      "exit"
+     ]
+    },
+    {
+     "id": "server_rack",
+     "name": "服务器机柜",
+     "pos": [
+      112,
+      268
+     ],
+     "tags": [
+      "work",
+      "inspect"
+     ]
+    },
+    {
+     "id": "meeting_01",
+     "name": "会议桌 · 左",
+     "pos": [
+      664,
+      306
+     ],
+     "tags": [
+      "meeting",
+      "sit"
+     ]
+    },
+    {
+     "id": "meeting_02",
+     "name": "会议桌 · 中",
+     "pos": [
+      760,
+      306
+     ],
+     "tags": [
+      "meeting",
+      "sit"
+     ]
+    },
+    {
+     "id": "meeting_03",
+     "name": "会议桌 · 右",
+     "pos": [
+      856,
+      306
+     ],
+     "tags": [
+      "meeting",
+      "sit"
+     ]
+    },
+    {
+     "id": "desk_zero",
+     "name": "03号工位 · 林零",
+     "pos": [
+      152,
+      448
+     ],
+     "tags": [
+      "work",
+      "sit"
+     ]
+    },
+    {
+     "id": "desk_rain",
+     "name": "05号工位 · 小雨",
+     "pos": [
+      368,
+      448
+     ],
+     "tags": [
+      "work",
+      "sit"
+     ]
+    },
+    {
+     "id": "desk_chen",
+     "name": "01号工位 · 陈默",
+     "pos": [
+      584,
+      448
+     ],
+     "tags": [
+      "work",
+      "sit"
+     ]
+    },
+    {
+     "id": "desk_research",
+     "name": "07号工位 · AI研究",
+     "pos": [
+      800,
+      448
+     ],
+     "tags": [
+      "work",
+      "sit"
+     ]
+    },
+    {
+     "id": "sofa_office_01",
+     "name": "休息区沙发 · 左",
+     "pos": [
+      744,
+      590
+     ],
+     "tags": [
+      "rest",
+      "sit"
+     ]
+    },
+    {
+     "id": "sofa_office_02",
+     "name": "休息区沙发 · 右",
+     "pos": [
+      858,
+      590
+     ],
+     "tags": [
+      "rest",
+      "sit"
+     ]
+    },
+    {
+     "id": "coffee_machine_01",
+     "name": "咖啡机",
+     "pos": [
+      630,
+      580
+     ],
+     "tags": [
+      "coffee"
+     ]
+    },
+    {
+     "id": "water_cooler",
+     "name": "饮水机",
+     "pos": [
+      572,
+      572
+     ],
+     "tags": [
+      "drink",
+      "social"
+     ]
+    },
+    {
+     "id": "whiteboard",
+     "name": "白板",
+     "pos": [
+      90,
+      500
+     ],
+     "tags": [
+      "discuss",
+      "inspect"
+     ]
+    },
+    {
+     "id": "bulletin_board",
+     "name": "公告板",
+     "pos": [
+      680,
+      580
+     ],
+     "tags": [
+      "inspect"
+     ]
+    },
+    {
+     "id": "attendance",
+     "name": "考勤机",
+     "pos": [
+      418,
+      580
+     ],
+     "tags": [
+      "inspect"
+     ]
+    },
+    {
+     "id": "office_center",
+     "name": "办公室过道",
+     "pos": [
+      480,
+      500
+     ],
+     "tags": [
+      "wander"
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "id": "exit_office",
+     "name": "离开公司",
+     "target_scene": "town",
+     "target_spot": "office_front",
+     "pos": [
+      480,
+      632
+     ],
+     "rect": [
+      440,
+      600,
+      520,
+      640
+     ],
+     "available": true
+    }
+   ],
+   "spawn": [
+    480,
+    596
+   ]
+  },
+  "cafe": {
+   "id": "cafe",
+   "name": "猫咪咖啡厅",
+   "indoor": true,
+   "size": [
+    832,
+    576
+   ],
+   "image": "assets/tilesets/cafe_bg.png",
+   "wall_h": 96,
+   "walk": [
+    [
+     32,
+     104,
+     800,
+     560
+    ]
+   ],
+   "blockers": [
+    [
+     64,
+     200,
+     320,
+     262
+    ],
+    [
+     420,
+     180,
+     500,
+     260
+    ],
+    [
+     600,
+     180,
+     680,
+     260
+    ],
+    [
+     420,
+     360,
+     500,
+     440
+    ],
+    [
+     600,
+     360,
+     680,
+     440
+    ],
+    [
+     716,
+     470,
+     788,
+     540
+    ],
+    [
+     690,
+     108,
+     760,
+     150
+    ]
+   ],
+   "spots": [
+    {
+     "id": "cafe_exit",
+     "name": "咖啡厅大门",
+     "pos": [
+      416,
+      540
+     ],
+     "tags": [
+      "door",
+      "exit"
+     ]
+    },
+    {
+     "id": "summer_work",
+     "name": "吧台后 · 夏葵的位置",
+     "pos": [
+      192,
+      176
+     ],
+     "tags": [
+      "work",
+      "barista"
+     ]
+    },
+    {
+     "id": "counter_01",
+     "name": "吧台前",
+     "pos": [
+      192,
+      294
+     ],
+     "tags": [
+      "coffee",
+      "social"
+     ]
+    },
+    {
+     "id": "coffee_pickup",
+     "name": "取餐处",
+     "pos": [
+      352,
+      286
+     ],
+     "tags": [
+      "coffee"
+     ]
+    },
+    {
+     "id": "table_cafe_01",
+     "name": "窗边座位 1",
+     "pos": [
+      460,
+      292
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "table_cafe_02",
+     "name": "窗边座位 2",
+     "pos": [
+      640,
+      292
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "table_cafe_03",
+     "name": "大厅座位 3",
+     "pos": [
+      460,
+      472
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "table_cafe_04",
+     "name": "大厅座位 4",
+     "pos": [
+      640,
+      472
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "cat_bed",
+     "name": "猫窝旁",
+     "pos": [
+      752,
+      452
+     ],
+     "tags": [
+      "cat",
+      "rest"
+     ]
+    },
+    {
+     "id": "cafe_window",
+     "name": "落地窗边",
+     "pos": [
+      722,
+      220
+     ],
+     "tags": [
+      "wander",
+      "sit"
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "id": "exit_cafe",
+     "name": "离开咖啡厅",
+     "target_scene": "town",
+     "target_spot": "cafe_front",
+     "pos": [
+      416,
+      576
+     ],
+     "rect": [
+      376,
+      540,
+      456,
+      576
+     ],
+     "available": true
+    }
+   ],
+   "spawn": [
+    416,
+    532
+   ]
+  },
+  "apartment": {
+   "id": "apartment",
+   "name": "玩家公寓",
+   "indoor": true,
+   "size": [
+    640,
+    448
+   ],
+   "image": "assets/tilesets/apartment_bg.png",
+   "wall_h": 80,
+   "walk": [
+    [
+     32,
+     88,
+     608,
+     432
+    ]
+   ],
+   "blockers": [
+    [
+     40,
+     110,
+     176,
+     240
+    ],
+    [
+     480,
+     110,
+     600,
+     196
+    ],
+    [
+     300,
+     116,
+     424,
+     196
+    ],
+    [
+     40,
+     320,
+     200,
+     380
+    ]
+   ],
+   "spots": [
+    {
+     "id": "apartment_exit",
+     "name": "公寓门口",
+     "pos": [
+      320,
+      420
+     ],
+     "tags": [
+      "door",
+      "exit"
+     ]
+    },
+    {
+     "id": "sleep_apartment",
+     "name": "床边",
+     "pos": [
+      108,
+      268
+     ],
+     "tags": [
+      "sleep",
+      "rest"
+     ]
+    },
+    {
+     "id": "sleep_zero",
+     "name": "林零的房间",
+     "pos": [
+      108,
+      268
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "sleep_rain",
+     "name": "小雨的房间",
+     "pos": [
+      156,
+      296
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "sleep_chen",
+     "name": "陈默的房间",
+     "pos": [
+      84,
+      300
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "sleep_summer",
+     "name": "夏葵的房间",
+     "pos": [
+      214,
+      288
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "sleep_m07",
+     "name": "M-07 的充电位",
+     "pos": [
+      258,
+      250
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "sleep_echo",
+     "name": "Echo 的房间",
+     "pos": [
+      452,
+      250
+     ],
+     "tags": [
+      "sleep",
+      "home"
+     ]
+    },
+    {
+     "id": "desk_apartment",
+     "name": "书桌",
+     "pos": [
+      540,
+      224
+     ],
+     "tags": [
+      "read",
+      "work",
+      "sit"
+     ]
+    },
+    {
+     "id": "sofa_apartment",
+     "name": "沙发",
+     "pos": [
+      362,
+      224
+     ],
+     "tags": [
+      "rest",
+      "sit"
+     ]
+    },
+    {
+     "id": "kitchen",
+     "name": "厨房",
+     "pos": [
+      120,
+      406
+     ],
+     "tags": [
+      "eat",
+      "coffee"
+     ]
+    },
+    {
+     "id": "apartment_window",
+     "name": "窗边",
+     "pos": [
+      250,
+      130
+     ],
+     "tags": [
+      "wander"
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "id": "exit_apartment",
+     "name": "离开公寓",
+     "target_scene": "town",
+     "target_spot": "apartment_front",
+     "pos": [
+      320,
+      448
+     ],
+     "rect": [
+      280,
+      412,
+      360,
+      448
+     ],
+     "available": true
+    }
+   ],
+   "spawn": [
+    320,
+    412
+   ]
+  },
+  "bar": {
+   "id": "bar",
+   "name": "MOON 地下酒吧",
+   "indoor": true,
+   "size": [
+    832,
+    576
+   ],
+   "image": "assets/tilesets/bar_bg.png",
+   "wall_h": 96,
+   "walk": [
+    [
+     32,
+     104,
+     800,
+     560
+    ]
+   ],
+   "blockers": [
+    [
+     500,
+     100,
+     800,
+     200
+    ],
+    [
+     64,
+     200,
+     320,
+     262
+    ],
+    [
+     380,
+     340,
+     460,
+     420
+    ],
+    [
+     580,
+     360,
+     660,
+     440
+    ],
+    [
+     60,
+     400,
+     140,
+     480
+    ]
+   ],
+   "spots": [
+    {
+     "id": "bar_exit",
+     "name": "酒吧门口",
+     "pos": [
+      416,
+      544
+     ],
+     "tags": [
+      "door",
+      "exit"
+     ]
+    },
+    {
+     "id": "stage_01",
+     "name": "舞台中央",
+     "pos": [
+      650,
+      238
+     ],
+     "tags": [
+      "music",
+      "work"
+     ]
+    },
+    {
+     "id": "bar_counter",
+     "name": "吧台前",
+     "pos": [
+      192,
+      294
+     ],
+     "tags": [
+      "coffee",
+      "drink",
+      "social"
+     ]
+    },
+    {
+     "id": "bartender_work",
+     "name": "吧台后",
+     "pos": [
+      192,
+      176
+     ],
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "id": "table_bar_01",
+     "name": "卡座 1",
+     "pos": [
+      420,
+      452
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "table_bar_02",
+     "name": "卡座 2",
+     "pos": [
+      620,
+      472
+     ],
+     "tags": [
+      "eat",
+      "sit"
+     ]
+    },
+    {
+     "id": "bar_center",
+     "name": "舞池",
+     "pos": [
+      470,
+      290
+     ],
+     "tags": [
+      "wander",
+      "social"
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "id": "exit_bar",
+     "name": "离开酒吧",
+     "target_scene": "town",
+     "target_spot": "bar_front",
+     "pos": [
+      416,
+      576
+     ],
+     "rect": [
+      376,
+      540,
+      456,
+      576
+     ],
+     "available": true
+    }
+   ],
+   "spawn": [
+    416,
+    536
+   ]
+  }
+ },
+ "env": {
+  "town": {
+   "indoor": false,
+   "music": "bgm_town",
+   "ambient": "ambient_street"
+  },
+  "office": {
+   "indoor": true,
+   "music": "bgm_indoor",
+   "ambient": "ambient_office"
+  },
+  "cafe": {
+   "indoor": true,
+   "music": "bgm_cafe",
+   "ambient": "ambient_cafe"
+  },
+  "apartment": {
+   "indoor": true,
+   "music": "bgm_indoor",
+   "ambient": "ambient_room"
+  },
+  "bar": {
+   "indoor": true,
+   "music": "bgm_bar",
+   "ambient": "ambient_bar"
+  }
+ }
+}

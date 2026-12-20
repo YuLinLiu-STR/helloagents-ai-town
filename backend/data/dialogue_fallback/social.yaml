@@ -1,0 +1,339 @@
+dialogues:
+- scene: office
+  participants:
+  - zero
+  - rain
+  lines:
+  - - rain
+    - Zero，晚上一起去咖啡馆吗？
+  - - zero
+    - 如果模型能顺利跑完的话。
+  - - rain
+    - 你昨天也是这么说的。
+  - - zero
+    - ……那我尽量早点结束。
+- scene: office
+  participants:
+  - chen
+  - zero
+  lines:
+  - - chen
+    - 林零，评审会的材料准备得怎么样了？
+  - - zero
+    - 核心数据都齐了，还差最后一页结论。
+  - - chen
+    - 上午十点前发我，我过一遍。
+  - - zero
+    - ……行。
+- scene: office
+  participants:
+  - rain
+  - chen
+  lines:
+  - - rain
+    - 陈默，新版界面的配色我调暖了一点。
+  - - chen
+    - 暖色可以，但按钮一定要醒目。
+  - - rain
+    - 知道啦，转化率嘛。
+  - - chen
+    - 你懂就好。
+- scene: cafe
+  participants:
+  - summer
+  - rain
+  lines:
+  - - summer
+    - 小雨，今天还是拿铁吗？
+  - - rain
+    - 嗯！多加一点奶泡。
+  - - summer
+    - 知道啦，给你拉一朵花。
+  - - rain
+    - 谢谢夏葵姐～
+- scene: cafe
+  participants:
+  - summer
+  - m07
+  lines:
+  - - summer
+    - M-07，能帮我把窗边的杯子收一下吗？
+  - - m07
+    - 收到。预计用时 42 秒。
+  - - summer
+    - 慢慢来就好，不用那么精确。
+  - - m07
+    - ……正在学习“慢慢来”。
+- scene: cafe
+  participants:
+  - zero
+  - summer
+  lines:
+  - - summer
+    - 林零，今天还是黑咖啡？
+  - - zero
+    - 嗯。不加糖。
+  - - summer
+    - 你昨天睡够了吗？黑眼圈都出来了。
+  - - zero
+    - ……咖啡好了叫我。
+- scene: bar
+  participants:
+  - echo
+  - summer
+  lines:
+  - - echo
+    - 夏葵，今晚的场子你会来吧？
+  - - summer
+    - 打烊了就去，给我留个靠前的位置。
+  - - echo
+    - 行，我给你留第一排。
+  - - summer
+    - 那我带点饼干过去。
+- scene: bar
+  participants:
+  - echo
+  - rain
+  lines:
+  - - rain
+    - Echo，新歌写完了吗？
+  - - echo
+    - 还差一段副歌，昨晚卡在第二小节。
+  - - rain
+    - 要不要出去走走？雨后的街道很好看。
+  - - echo
+    - ……行，也许回来就有灵感了。
+- scene: town
+  participants:
+  - m07
+  - pixel
+  lines:
+  - - m07
+    - Pixel，你的尾巴亮度提升了 12%，是开心吗？
+  - &id001
+    - pixel
+    - 喵。
+  - - m07
+    - 我记录为“可能是开心”。
+  - - pixel
+    - （尾巴又亮了一点）
+- scene: town
+  participants:
+  - rain
+  - pixel
+  lines:
+  - - rain
+    - Pixel，过来，给你看个亮晶晶的东西。
+  - &id002
+    - pixel
+    - 喵！
+  - - rain
+    - 是一颗玻璃弹珠，送给你啦。
+  - - pixel
+    - （叼起弹珠飞快地跑了）
+- scene: office
+  participants:
+  - m07
+  - zero
+  lines:
+  - - m07
+    - 林零先生，我的情绪识别模块准确率只有 71%。
+  - - zero
+    - 先别管准确率，先学会分辨“累了”和“烦了”。
+  - - m07
+    - 这两者有什么区别？
+  - - zero
+    - ……我也在学。
+- scene: town
+  participants:
+  - chen
+  - m07
+  lines:
+  - - chen
+    - M-07，帮我统计一下今天广场的人流量。
+  - - m07
+    - 已记录：37 人次。
+  - - chen
+    - 不错，效率很高。
+  - - m07
+    - 谢谢。这是今天第一次被夸奖。
+- scene: cafe
+  participants:
+  - summer
+  - echo
+  lines:
+  - - summer
+    - Echo，新品的宣传曲要不要你来写？
+  - - echo
+    - 写歌可以，别让我写广告词。
+  - - summer
+    - 成交，咖啡管够。
+  - - echo
+    - 那没问题。
+- scene: town
+  participants:
+  - zero
+  - chen
+  lines:
+  - - chen
+    - 林零，下周的演示不能出岔子。
+  - - zero
+    - 模型没问题，前提是别再改需求。
+  - - chen
+    - 最后一次。
+  - - zero
+    - 你上周也是这么说的。
+- scene: bar
+  participants:
+  - echo
+  - m07
+  lines:
+  - - m07
+    - Echo，你的音乐让我产生了 0.3 度的核心升温。
+  - - echo
+    - 那叫上头，兄弟。
+  - - m07
+    - 上头。已加入词库。
+  - - echo
+    - 哈哈，你这机器人挺有意思。
+- scene: apartment
+  participants:
+  - rain
+  - summer
+  lines:
+  - - rain
+    - 夏葵姐，你每天那么早起床不累吗？
+  - - summer
+    - 习惯了，早上的第一杯咖啡最香。
+  - - rain
+    - 那我明天也早起试试。
+  - - summer
+    - 好啊，来店里我请你喝。
+- scene: town
+  participants:
+  - zero
+  - rain
+  lines:
+  - - rain
+    - Zero，你今天又在公司待到这么晚吗？
+  - - zero
+    - 模型还没跑完。……不过出来透口气也好。
+  - - rain
+    - 那陪我在这儿坐一会儿吧，今天的晚霞很好看。
+  - - zero
+    - ……嗯，就一会儿。
+- scene: town
+  participants:
+  - zero
+  - m07
+  lines:
+  - - m07
+    - 林零先生，您的模型为什么总是“注意力跑偏”？
+  - - zero
+    - 因为它总在关注不该关注的东西。
+  - - m07
+    - 这和人类走神类似吗？
+  - - zero
+    - ……差不多。你倒是学得很快。
+- scene: town
+  participants:
+  - rain
+  - m07
+  lines:
+  - - m07
+    - 小雨小姐，您画里的云为什么是粉色的？
+  - - rain
+    - 因为傍晚的云就是粉色的呀，像棉花糖。
+  - - m07
+    - 数据库中的云是白色的。
+  - - rain
+    - 那你今天抬头看看嘛，会更新数据库的～
+- scene: town
+  participants:
+  - summer
+  - pixel
+  lines:
+  - - summer
+    - Pixel，又跑到广场来玩啦？
+  - - pixel
+    - 喵～
+  - - summer
+    - 晚饭还没吃吧？等会儿跟我回店里。
+  - - pixel
+    - （立刻站起来，尾巴竖得高高的）
+- scene: town
+  participants:
+  - zero
+  - pixel
+  lines:
+  - - zero
+    - ……你又趴在我的机柜旁边。
+  - *id001
+  - - zero
+    - 算了，那里暖和。别碰线就行。
+  - - pixel
+    - （尾巴满意地闪了一下）
+- scene: town
+  participants:
+  - echo
+  - chen
+  lines:
+  - - chen
+    - Echo，演出的事我们可以再谈谈合作。
+  - - echo
+    - 不谈。音乐不是用来做转化率的。
+  - - chen
+    - 你至少听听方案。
+  - - echo
+    - ……把方案写短点，超过一页我不看。
+- scene: town
+  participants:
+  - chen
+  - rain
+  lines:
+  - - chen
+    - 小雨，新版界面评审你准备得怎么样了？
+  - - rain
+    - 还在改，我想让它再温柔一点。
+  - - chen
+    - 温柔不能当转化率。
+  - - rain
+    - 可是不温柔的界面，没人愿意多看一眼呀。
+- scene: town
+  participants:
+  - summer
+  - zero
+  lines:
+  - - summer
+    - 林零，今天又喝了几杯黑咖啡？
+  - - zero
+    - 两杯。……可能三杯。
+  - - summer
+    - 晚上别喝太多啦，对身体不好。
+  - - zero
+    - ……知道了。
+- scene: cafe
+  participants:
+  - summer
+  - pixel
+  lines:
+  - - summer
+    - Pixel，今天的猫粮吃完啦？
+  - *id002
+  - - summer
+    - 那等会儿给你加一勺，不许挑食。
+  - - pixel
+    - （蹭了蹭夏葵的围裙）
+- scene: bar
+  participants:
+  - echo
+  - zero
+  lines:
+  - - echo
+    - 林零？稀客啊，今天怎么舍得从代码里出来了？
+  - - zero
+    - 出来透口气。……给我一杯没酒精的。
+  - - echo
+    - 行，汽水。听歌吗？新写的。
+  - - zero
+    - ……放吧。我听完就走。

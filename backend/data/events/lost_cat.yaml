@@ -1,0 +1,24 @@
+id: lost_cat
+name: 机械猫走失
+icon: cat
+duration_minutes: 45
+cooldown_days: 2
+weight: 6
+conditions:
+  min_hour: 10
+  max_hour: 20
+effects:
+  lost_cat: true
+npc_reactions:
+  summer: search_cat
+  rain: search_cat
+  m07: search_cat
+  pixel: hide
+announcement: 夏葵在找 Pixel：机械猫好像溜到旧城区玩去了。
+news:
+  category: 生活
+  title: 机械猫 Pixel 短暂“失踪”
+  summary: 原来它只是去旧城区收集亮晶晶的小东西了。
+task:
+  title: 帮忙寻找 Pixel
+  description: 去旧城区广场附近看看，找到机械猫 Pixel。

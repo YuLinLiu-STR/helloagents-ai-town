@@ -1,0 +1,21 @@
+id: new_coffee
+name: 新品上市
+icon: cup
+duration_minutes: 90
+cooldown_days: 2
+weight: 8
+conditions:
+  min_hour: 9
+  max_hour: 19
+effects:
+  cafe_promo: true
+npc_reactions:
+  summer: promote_coffee
+  chen: drink_coffee
+  rain: drink_coffee
+  m07: drink_coffee
+announcement: 夏葵咖啡馆推出限定新品「霓虹橙香拿铁」，今日供应。
+news:
+  category: 生活
+  title: 夏葵咖啡馆推出限定新品
+  summary: 「霓虹橙香拿铁」今日限时供应，据说香气像傍晚的街灯。
