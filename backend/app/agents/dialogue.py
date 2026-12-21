@@ -193,7 +193,13 @@ class DialogueService:
             "memory_candidate 只在玩家明确告诉你关于他自己的事实（名字、喜好、厌恶、赠礼、重要经历）时才给出。")
         messages = [{"role": "system", "content": system_prompt}]
         for c in recent[-6:]:
-            messages.append({"role": "user" if c["role"] == "user" else "assistant", "content": c["content"]})
+            if c["role"] == "user":
+                messages.append({"role": "user", "content": c["content"]})
+            else:
+                # 历史回复按 JSON 结构回填：给模型稳定的输出格式示范。
+                # 实测（DeepSeek）若历史 assistant 消息是纯文本，多轮对话时模型会模仿纯文本而不再输出 JSON，
+                # 导致校验失败并降级为演示回复。
+                messages.append({"role": "assistant", "content": json.dumps({"reply": c["content"]}, ensure_ascii=False)})
         messages.append({"role": "user", "content": message})
         return messages
 

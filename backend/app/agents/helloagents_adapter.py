@@ -49,6 +49,9 @@ class HelloAgentsAdapter:
         self.settings = settings
         self._sdk_llm = None
         self._sdk_init_failed = False
+        # JSON 模式（response_format={"type": "json_object"}）：让 OpenAI 兼容服务直接返回合法 JSON。
+        # 若服务端不支持（返回 400/422 等）会自动关闭并重试一次，不影响普通调用。
+        self._json_mode = True
 
     @property
     def sdk_available(self) -> bool:
@@ -78,7 +81,19 @@ class HelloAgentsAdapter:
         if llm is None:
             raise RuntimeError("sdk unavailable")
         t0 = time.perf_counter()
-        resp = llm.invoke(messages, max_tokens=max_tokens or self.settings.llm_max_tokens)
+        call_kwargs: dict = {"max_tokens": max_tokens or self.settings.llm_max_tokens}
+        if self._json_mode:
+            call_kwargs["response_format"] = {"type": "json_object"}
+        try:
+            resp = llm.invoke(messages, **call_kwargs)
+        except Exception:
+            if not self._json_mode:
+                raise
+            # 服务端不支持 JSON 模式：关闭后重试一次
+            self._json_mode = False
+            logger.info("模型服务不支持 JSON 模式，已关闭并改用普通输出")
+            call_kwargs.pop("response_format", None)
+            resp = llm.invoke(messages, **call_kwargs)
         latency = int((time.perf_counter() - t0) * 1000)
         usage = dict(getattr(resp, "usage", {}) or {})
         return LLMResult(
@@ -99,10 +114,18 @@ class HelloAgentsAdapter:
             "temperature": self.settings.llm_temperature if temperature is None else temperature,
             "max_tokens": max_tokens or self.settings.llm_max_tokens,
         }
+        if self._json_mode:
+            payload["response_format"] = {"type": "json_object"}
         headers = {"Authorization": f"Bearer {self.settings.llm_api_key}", "Content-Type": "application/json"}
         t0 = time.perf_counter()
         async with httpx.AsyncClient(timeout=self.settings.llm_timeout_seconds) as client:
             r = await client.post(url, json=payload, headers=headers)
+            if r.status_code in (400, 404, 422) and "response_format" in payload:
+                # 服务端不支持 JSON 模式：关闭后重试一次
+                self._json_mode = False
+                logger.info("模型服务不支持 JSON 模式，已关闭并改用普通输出")
+                payload.pop("response_format", None)
+                r = await client.post(url, json=payload, headers=headers)
             r.raise_for_status()
             data = r.json()
         latency = int((time.perf_counter() - t0) * 1000)

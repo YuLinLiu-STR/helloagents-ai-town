@@ -89,6 +89,34 @@ def test_validate_dialogue_output():
     assert p["memory_candidate"] is None
 
 
+def test_prompt_history_wraps_assistant_turns_as_json():
+    """历史 assistant 消息必须回填为 JSON：否则模型（实测 DeepSeek）会在多轮后改用纯文本而不再输出 JSON。"""
+    import json
+    from types import SimpleNamespace
+
+    from app.agents.dialogue import DialogueService
+
+    ch = {"name": "林零", "english_name": "Zero", "age": 25, "occupation": "AI工程师", "traits": ["理性"],
+          "likes": ["黑咖啡"], "dislikes": [], "goals": [], "personality": {"openness": 85},
+          "speech": {"style": "简短", "max_characters": 100}}
+    rel = SimpleNamespace(affection=30, trust=20, familiarity=10)
+    perception = {"day": 1, "time": "18:30", "period": "傍晚", "weather": "clear", "weather_label": "晴",
+                  "scene_name": "科技公司", "spot_name": "工位", "action_label": "工作", "energy": 70,
+                  "hunger": 40, "stress": 45, "emotion": "neutral", "emotion_label": "平静",
+                  "nearby_npcs": [], "active_event": None}
+    recent = [{"role": "user", "content": "你好"},
+              {"role": "assistant", "content": "嗯，有事吗？"},
+              {"role": "user", "content": "在忙什么？"},
+              {"role": "assistant", "content": "调模型。"}]
+    msgs = DialogueService()._build_prompt(ch, perception, rel, [], recent, "还记得我吗？")
+    assert msgs[0]["role"] == "system" and "林零" in msgs[0]["content"]
+    assert msgs[1] == {"role": "user", "content": "你好"}
+    assert msgs[2]["role"] == "assistant"
+    assert json.loads(msgs[2]["content"]) == {"reply": "嗯，有事吗？"}
+    assert json.loads(msgs[4]["content"]) == {"reply": "调模型。"}
+    assert msgs[-1] == {"role": "user", "content": "还记得我吗？"}
+
+
 @pytest.mark.asyncio
 async def test_dialogue_llm_path_and_invalid_output_fallback(api):
     """使用桩适配器验证真实 LLM 路径：合法输出标记 llm，非法输出降级为 demo。"""

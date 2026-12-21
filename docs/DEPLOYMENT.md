@@ -65,6 +65,15 @@ LLM_API_KEY=你的API密钥
 LLM_MODEL=你的模型名称
 ```
 
+已实测可用的 DeepSeek 配置（OpenAI 兼容；适配器会请求 JSON 模式，服务端不支持时自动关闭并重试）：
+
+```env
+LLM_ENABLED=true
+LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_API_KEY=sk-你的密钥
+LLM_MODEL=deepseek-chat
+```
+
 不配置则自动为 Demo 模式。
 
 ```bash

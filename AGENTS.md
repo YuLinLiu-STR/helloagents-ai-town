@@ -46,7 +46,7 @@ Godot 4.8（GDScript）像素赛博小镇客户端 + FastAPI（Python 3.12）后
 
 ```bash
 # 后端
-cd backend && pytest -q                     # 期望 36 passed
+cd backend && pytest -q                     # 期望 37 passed
 python tools/validate_data.py               # 期望 0 errors
 python tools/validate_assets.py             # 期望 0 errors
 

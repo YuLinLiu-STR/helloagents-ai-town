@@ -9,7 +9,7 @@
 2. `project.godot` 中 `[gui] theme/custom="res://resources/themes/default_theme.tres"`；
 3. `autoload/game_manager.gd` 仍保留 `ThemeDB.fallback_font` 设置；
 4. `assets/fonts/zpix.ttf.import` 中 `compress=false`；
-5. 修改后必须重新执行 `tools/export_web.sh` 并确认 `index.pck` 包含新字体（约 6.6MB）。
+5. 修改后必须重新执行 `tools/export_web.sh` 并确认 `index.pck` 包含新字体（约 9.8MB）。
 
 ### 页面加载失败 / 一直黑屏
 - 必须通过 HTTP(S) 访问，不能 `file://` 直接打开 `index.html`。
@@ -58,7 +58,7 @@ godot --headless --path helloagents-ai-town --quit-after 5
 - 导出预设 `name="Web"` 且 `variant/thread_support=false` 必须存在。
 
 ### 导出产物过大或 wasm 缺失
-- 正常产物：`index.html`、`index.js`、`index.wasm`（约 31MB）、`index.pck`（约 6.6MB）、`index.png`、`index.icon.png`、`index.apple-touch-icon.png`、`index.audio.worklet.js`、`index.audio.position.worklet.js`。
+- 正常产物：`index.html`、`index.js`、`index.wasm`（约 31MB）、`index.pck`（约 9.8MB）、`index.png`、`index.icon.png`、`index.apple-touch-icon.png`、`index.audio.worklet.js`、`index.audio.position.worklet.js`。
 - 若 `index.pck` 明显偏小（如 < 1MB），说明字体或资源未导入，请先 `--headless --import`。
 
 ## 4. 后端相关
@@ -107,7 +107,7 @@ godot --headless --path helloagents-ai-town --quit-after 5
 ### 测试偶发失败
 - 世界模拟测试涉及随机事件 / 社交冷却：`test_npc_schedule_transition` 显式清空事件并设置 `last_social_at`；新增类似测试请同样隔离随机性。
 - 每个测试模块使用独立临时数据库（`tests/conftest.py::app_client`）；不要在测试之间共享全局 engine 状态。
-- 运行 `cd backend && ../.venv/Scripts/python.exe -m pytest -q` 应得到 `36 passed`。
+- 运行 `cd backend && ../.venv/Scripts/python.exe -m pytest -q` 应得到 `37 passed`。
 
 ### 浏览器验证脚本（`tools/browser_check.py`）失败
 - 需要本机安装 Chrome（`C:\Program Files\Google\Chrome\Application\chrome.exe`）或 Edge；

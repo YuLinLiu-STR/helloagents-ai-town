@@ -15,7 +15,7 @@ Phase 5 已完成（Web 优化、部署配置、文档与验收）；容器实�
 - [x] SQLite 异步初始化、WAL、busy_timeout、版本迁移表
 - [x] 配置管理 `app/config.py`（全部环境变量生效）
 - [x] Godot 基础场景与资源导入
-- [x] Web 导出验证（Godot 4.8，单线程，37MB）
+- [x] Web 导出验证（Godot 4.8，单线程，约 40MB）
 - [x] 浏览器请求后端验证（真实 Chrome：会话、世界、WebSocket、面板 API）
 - [x] Docker Compose / Dockerfile / Caddyfile / .env.example（`docker compose config -q` 通过）
 
@@ -81,7 +81,7 @@ Phase 5 已完成（Web 优化、部署配置、文档与验收）；容器实�
 - [x] NPC 日记接口（公共 / 私人隔离）与日报接口
 
 ### Phase 5：Web 优化与服务器部署
-- [x] Web 资源优化（37MB：wasm 31MB + pck 6.6MB + js 277KB）
+- [x] Web 资源优化（约 40MB：wasm 31MB + pck 9.8MB + js 277KB）
 - [x] Web 资源加载进度（真实 `ResourceLoader.load_threaded_request` 进度）
 - [x] 桌面 Chrome 实测通过（WebGL2 / 单线程，`tools/browser_check.py`）
 - [x] 移动端基本支持（虚拟摇杆、触摸交互按钮、触摸检测、自适应布局）——未在真机测试
@@ -90,7 +90,7 @@ Phase 5 已完成（Web 优化、部署配置、文档与验收）；容器实�
 - [x] 健康检查
 - [x] Docker 镜像 / Docker Compose / Caddyfile / HTTPS 配置（配置校验通过，容器构建未能在本机执行）
 - [x] 一键部署、备份、恢复、自动更新脚本
-- [x] 自动化测试（36 个用例全部通过）
+- [x] 自动化测试（37 个用例全部通过）
 - [x] 项目 README、AGENTS、DEVELOPMENT、docs/*
 - [x] 最终验收报告（docs/FINAL_REPORT.md）
 
@@ -110,13 +110,13 @@ Phase 5 已完成（Web 优化、部署配置、文档与验收）；容器实�
 
 | 测试项目 | 状态 | 说明 |
 |---|---|---|
-| 后端 pytest（36 用例） | 已通过 | 连续两次完整运行均 36 passed（约 85–90 秒） |
+| 后端 pytest（37 用例） | 已通过 | 完整运行 37 passed（约 55–90 秒） |
 | 数据配置校验 `validate_data.py` | 已通过 | 7 角色 / 8 事件 / 26 社交对话 / 0 errors；所有场景导航图连通 |
 | 资源校验 `validate_assets.py` | 已通过 | 50 个资源文件，0 errors |
 | Godot 资源导入 `--import` | 已通过 | 无 SCRIPT ERROR / Parse Error |
 | Godot 无头启动检查 | 已通过 | `--headless --quit-after 5` 无错误输出 |
 | 桌面端完整流程（autopilot） | 已通过 | 24 张真实运行截图，含移动、对话、记忆、观察器、手机、关系、观察模式、4 个室内场景 |
-| Godot Web 导出 | 已通过 | `tools/export_web.sh` 成功，37MB（wasm 31MB / pck 6.6MB） |
+| Godot Web 导出 | 已通过 | `tools/export_web.sh` 成功，约 40MB（wasm 31MB / pck 9.8MB） |
 | Chrome 无头 Web 实测 | 已通过 | 标题 → PLAY → 移动 → 手机（消息 / 好友 / 新闻）→ 关系 → 事件，console 无脚本错误 |
 | Docker Compose 配置校验 | 已通过 | `compose.yaml` 与 `compose.local.yaml` 合并后 `docker compose config -q` 通过 |
 | Docker 容器构建与启动 | 未测试 | 本机沙箱阻止 `wsl.exe`，Docker Desktop 无法启动 |

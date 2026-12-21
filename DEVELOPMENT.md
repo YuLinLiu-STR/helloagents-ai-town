@@ -33,7 +33,7 @@ DATABASE_URL="sqlite+aiosqlite:///./data/town.db" APP_ENV=development DEBUG=true
 cd backend && ../.venv/Scripts/python.exe -m pytest -q
 ```
 
-- 36 个用例，全部使用临时 SQLite 文件与 Mock / 桩 LLM，不访问外网、不产生费用。
+- 37 个用例，全部使用临时 SQLite 文件与 Mock / 桩 LLM，不访问外网、不产生费用。
 - 覆盖：健康检查、会话创建 / 恢复 / 过期 / 删除、游客隔离、请求去重、限流、同源校验、参数校验、世界初始化、世界时间、天气切换、暂停恢复、NPC 资料 / 日程 / 动作、NPC 社交、动态事件、世界持久化（重启恢复）、人格差异、记忆保存 / 召回 / 评分 / 上限 / 去重、关系变化 / 方向性 / 每日上限 / 等级、LLM 合法输出路径、非法输出降级、超时降级、每日预算与并发预留、WebSocket 握手 / 快照 / 心跳。
 - 测试隔离要点：`tests/conftest.py` 的 `app_client(tmp_path, **env)` 会重置全局单例（settings / engine / llm / rate_limiter / location_graph）并创建独立数据库。
 
@@ -95,7 +95,7 @@ bash tools/export_web.sh                   # 或 make build-web
 脚本依次检查：Godot 可执行文件 → 版本 → Export Templates（`~/.local/share/godot/export_templates/<ver>`、macOS Application Support、Windows `%APPDATA%`、或 `GODOT_TEMPLATES_DIR`）→ `export_presets.cfg` 中存在 `Web` 预设且 `variant/thread_support=false` → 关键资源 → `--headless --import`（出现 `SCRIPT ERROR` 直接失败）→ `--export-release "Web" build/web/index.html` → 校验 `index.html/.js/.wasm/.pck` 存在且大小合理，失败返回非零退出码。
 
 - 模板只缺 Web 部分时可用 `tools/fetch_web_templates.py` 通过 HTTP Range 从官方 `export_templates.tpz` 中仅提取 `web_*.zip`（本机开发时用它避免了下载 1.2GB 完整模板包）。
-- 导出产物当前：`index.wasm` ≈ 31MB、`index.pck` ≈ 6.6MB、`index.js` ≈ 277KB，总计约 37MB。
+- 导出产物当前：`index.wasm` ≈ 31MB、`index.pck` ≈ 9.8MB、`index.js` ≈ 277KB，总计约 40MB（合并版新增标题页贴图后）。
 - 已导出成品也打包在 `dist/neon-town-web-1.0.0.zip`。
 
 ### 4.1 真实浏览器验证

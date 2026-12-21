@@ -52,12 +52,12 @@
 |---|---|---|
 | Docker 容器实际构建与启动 | 未测试 | 本机沙箱安全策略阻止 `wsl.exe`，Docker Desktop 无法启动；`docker compose config -q` 已通过（两份 compose 文件），Dockerfile 与脚本已静态审查 |
 | `deploy.sh` / `update.sh` / `backup.sh` / `restore.sh` 实际执行 | 未测试 | 依赖运行中的容器；逻辑使用 SQLite 一致性备份 API |
-| 真实大模型在线联调 | 未测试 | 无 API Key；LLM 路径用桩适配器完成单测（合法输出 / 非法输出 / 超时 / 预算并发） |
+| 真实大模型在线联调 | 已测试（DeepSeek） | 2026-12-21 以 `deepseek-chat` 实测：12 次对话全部 `source=llm`、0 降级，平均 0.68s；多轮记忆写入/回忆由模型完成；其他厂商接口未实测 |
 | 公网域名 + Caddy 自动 HTTPS | 未测试 | 无服务器与域名；Caddyfile 按规范提供 |
 | Firefox / Safari / Edge / 移动端浏览器 | 未测试 | 仅验证桌面 Chrome（无头 + SwiftShader WebGL2）与桌面 Godot 窗口 |
 | 移动端真机触控 | 未测试 | 虚拟摇杆、触摸交互按钮、触摸检测、自适应布局已实现 |
 | 自动巡游完整 7 镜头录制、摄像机拖动 / 缩放自动化断言 | 已知限制 | 功能已实现并接入 UI，自动化流程未逐项断言 |
-| 性能压测（帧率 / 首屏 / 并发 / 内存） | 未测试 | 仅有体积数据（37MB）与主观流畅度 |
+| 性能压测（帧率 / 首屏 / 并发 / 内存） | 未测试 | 仅有体积数据（约 40MB）与主观流畅度 |
 | 无大模型时的 NPC 复杂规划 LLM 建议 | 未实现（可选功能） | 规划以规则为主，`planner.validate_llm_plan` 已预留校验入口；规范中该项为「可选」 |
 | 低频 LLM 自动交流 | 未实现（可选） | 自动交流使用 26 段情境对话库；规范要求「模型预算不足时使用情境对话库」 |
 | NPC 日记 / 日报的 LLM 生成 | 部分实现 | 接口与生成逻辑存在（`reflection.py` 规则生成，`/api/v1/diaries` 可查），每日 0 点写入逻辑为新闻日报；未在每日切换时批量写 NPC 日记（`NPCAgentImpl.reflect()` 可随时生成） |
@@ -75,8 +75,8 @@
 ├── helloagents-ai-town/     Godot 4.8 客户端（autoload/、scenes/、scripts/、resources/、shaders/、data/、assets/）
 ├── deploy/                  Caddyfile、deploy.sh、update.sh、backup.sh、restore.sh
 ├── tools/                   art/（美术音频生成器）、gen_data.py、export_web.sh、browser_check.py、fetch_web_templates.py、validate_*.py
-├── build/web/               Web 导出产物（index.html / index.js / index.wasm / index.pck 等，约 37MB）
-├── dist/neon-town-web-1.0.0.zip   Web 发布包（12.9MB 压缩）
+├── build/web/               Web 导出产物（index.html / index.js / index.wasm / index.pck 等，约 40MB）
+├── dist/neon-town-web-1.0.0.zip   Web 发布包（15.6MB 压缩，已入库）
 └── docs/                    ARCHITECTURE / API / GAME_DESIGN / DEPLOYMENT / ASSETS / TESTING / TROUBLESHOOTING / FINAL_REPORT + screenshots/
 ```
 
@@ -121,12 +121,12 @@
 
 | 测试 | 结果 | 关键数据 |
 |---|---|---|
-| 后端自动化测试 | **36 passed**（两次完整运行） | 约 85–90 秒；覆盖 API / 会话 / 隔离 / 去重 / 限流 / 记忆 / 关系 / 世界模拟 / 事件 / 持久化 / WebSocket / LLM 路径与降级 / 预算 |
+| 后端自动化测试 | **37 passed**（完整运行） | 约 55–90 秒；覆盖 API / 会话 / 隔离 / 去重 / 限流 / 记忆 / 关系 / 世界模拟 / 事件 / 持久化 / WebSocket / LLM 路径与降级 / 预算 |
 | 数据校验 | **0 errors** | 7 角色、8 事件、26 社交对话、5 场景导航图连通 |
 | 资源校验 | **0 errors** | 50 个资源文件 |
 | Godot 导入 / 编译 | **通过** | 无 SCRIPT ERROR / Parse Error |
 | 桌面自动流程 | **通过** | 24 张真实运行截图 |
-| Web 导出 | **通过** | 37MB（wasm 31MB、pck 6.6MB、js 277KB） |
+| Web 导出 | **通过** | 约 40MB（wasm 31MB、pck 9.8MB、js 277KB） |
 | Chrome 浏览器实测 | **通过** | canvas → 标题（中文正常）→ PLAY → 同源会话 / 世界 / WS 已连接 → 键盘移动 → 手机（消息 / 好友 / 新闻）→ 关系 → 事件；console 仅 3 条 SwiftShader 性能警告，无脚本错误；`browser_report.json` `ok: true` |
 | Docker Compose 配置 | **通过** | `docker compose config -q`（标准与 local 覆盖） |
 | Docker 容器运行 | **未测试** | 沙箱阻止 WSL，守护进程不可用 |
@@ -143,11 +143,11 @@ build/web/
 ├── index.pck                     6.6 MB   (6,724,960 bytes；含 zpix.ttf 4.68MB 未压缩字体)
 ├── index.png / index.icon.png / index.apple-touch-icon.png
 ├── index.audio.worklet.js / index.audio.position.worklet.js
-└── 总计约 37 MB（< 40MB 目标）
+└── 总计约 40 MB（合并版新增标题页贴图后略超 40MB 软目标）
 ```
 
 - 预设：`name="Web"`、`variant/thread_support=false`、`variant/extensions_support=false`、`export_filter="all_resources"`、`include_filter="data/*.json"`、`html/canvas_resize_policy=2`。
-- 另提供发布包 `dist/neon-town-web-1.0.0.zip`（12.9MB）。
+- 另提供发布包 `dist/neon-town-web-1.0.0.zip`（15.6MB，已纳入仓库）。
 - 构建命令：`GODOT_BIN=<godot> bash tools/export_web.sh` 或 `make build-web`；失败时返回非零退出码。
 
 ## 8. 实际运行截图
@@ -209,7 +209,7 @@ python tools/browser_check.py <输出目录> http://127.0.0.1:8000/
 2. **真实大模型未联调**：无 API Key；LLM 路径仅通过桩适配器单测。不同兼容服务的 JSON 遵循度可能不同，必要时调整 `prompts/dialogue.txt` 或 `validate_dialogue_output()`。
 3. **浏览器兼容性仅测桌面 Chrome（无头 SwiftShader）**：未测 Edge / Firefox / Safari / 移动端；Web 版在软件渲染下 UI 响应偏慢，不代表真实 GPU 设备表现。
 4. **移动端触控未真机验证**。
-5. **字体未子集化**：为保证 Web 中文显示，`zpix.ttf` 未压缩进入 pck（4.68MB），pck 6.6MB；整体 37MB 仍低于 40MB 目标。
+5. **字体未子集化 / 贴图未压缩**：为保证 Web 中文显示，`zpix.ttf` 未压缩进入 pck（4.68MB），叠加合并版新增标题页贴图后 pck 为 9.8MB、整体约 40MB，略超 40MB 软目标。
 6. **NPC 日记未在每日切换时批量写入**：`reflection.py` 与 `NPCAgentImpl.reflect()`、`/api/v1/diaries` 已可用；每日 0 点目前写入小镇日报新闻。
 7. **自动巡游 / 摄像机拖动缩放未做自动化断言**，仅有代码实现与界面接入。
 8. **性能指标未压测**（首屏、帧率、并发 10 人、P95、内存）。

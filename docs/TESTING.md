@@ -13,7 +13,7 @@
 
 ### 一、后端自动化测试（`cd backend && pytest -q`）
 
-**结果：36 passed（连续两次完整运行均通过，约 85–90 秒）**。全部使用临时 SQLite 与 Mock / 桩 LLM，不访问外网、不产生真实模型费用。
+**结果：37 passed（完整运行通过，约 55–90 秒）**。全部使用临时 SQLite 与 Mock / 桩 LLM，不访问外网、不产生真实模型费用。
 
 | 测试用例 | 测试结果 | 说明 |
 |---|---|---|
@@ -82,7 +82,7 @@
 
 | 项目 | 测试结果 | 说明 |
 |---|---|---|
-| `bash tools/export_web.sh` | 已通过 | Godot 4.8 Web 单线程；产物 `index.html / index.js / index.wasm(31MB) / index.pck(6.6MB)`，总计 37MB（<40MB 目标） |
+| `bash tools/export_web.sh` | 已通过 | Godot 4.8 Web 单线程；产物 `index.html / index.js / index.wasm(31MB) / index.pck(9.8MB)`，总计约 40MB（pck 含 4.68MB 字体与合并版新增标题页贴图，略超 40MB 软目标） |
 | Chrome 桌面版（无头 + WebGL2） | 已通过 | `tools/browser_check.py`：canvas 创建 → 标题页（中文正常、Demo Mode · 7 Residents、资源加载完成）→ 点击 PLAY → 进入游戏（同源 Cookie、世界加载、WS 已连接）→ 键盘 D 移动 → P 手机（消息 / 好友 / 新闻）→ Esc → R 社会关系 → F4 事件；console 仅有 3 条 SwiftShader 性能警告，无脚本错误 / 异常 |
 | 截图 | 已通过 | `docs/screenshots/web/web_01…web_08`；报告 `browser_report.json`（`ok: true`） |
 | 移动端（触控） | 未测试 | 已实现虚拟摇杆 / 触摸交互按钮 / 触摸检测，未在真机浏览器验证 |
@@ -97,13 +97,22 @@
 | `docker compose up -d --build` 容器构建与启动 | 未测试 | 本机沙箱安全策略阻止 `wsl.exe`，Docker Desktop 后端进程启动后退出，Docker 守护进程不可用 |
 | `deploy/deploy.sh` / `update.sh` / `backup.sh` / `restore.sh` | 未测试 | 依赖运行中的 Docker 容器；脚本逻辑使用 SQLite Online Backup API，已静态审查 |
 | Caddy 自动 HTTPS / 真实域名 | 未测试 | 无公网服务器与域名 |
-| 真实大模型 API | 未测试 | 无 API Key；已通过桩适配器覆盖 LLM 路径 / 降级 / 超时 / 预算 |
+| 真实大模型 API | 已通过（DeepSeek） | 2026-12-21 以 `deepseek-chat` 实测 12 次对话全部由真实模型返回（`source=llm`，0 降级），平均延迟 0.68s；多轮记忆写入 / 回忆由模型完成。详见下方「真实大模型联调」 |
+| 其他厂商模型（Qwen / OpenAI / Kimi 等） | 未测试 | 走同一 OpenAI 兼容协议与 `hello-agents` SDK，仅 DeepSeek 实测 |
+
+#### 真实大模型联调（DeepSeek，2026-12-21）
+
+- 配置：`LLM_ENABLED=true`、`LLM_BASE_URL=https://api.deepseek.com/v1`、`LLM_MODEL=deepseek-chat`（密钥仅写入本地 `.env`，不入库）。
+- 结果：新会话连续 12 次对话（7 位居民各 1 次 + 林零 5 轮）全部 `source=llm`、`degraded=false`；`llm_usage` 12 条全部 `success=1`、`used_fallback=0`；输入 8032 token / 输出 649 token；延迟 0.50–2.17s（首轮冷启动 2.17s，其余平均约 0.7s）。
+- 人格：林零简短理性、小雨温柔、M-07 机器人视角、Pixel 傲娇、陈默急躁、Echo 随性、夏葵热情，且能结合游戏内时间（凌晨 1–2 点）与天气（大雨）回应。
+- 记忆：林零对「我叫小明，我最喜欢喝拿铁」返回 `memory_saved=true`（由模型给出的 `memory_candidate` 经规则落库），随后两问均由模型回复「小明」「拿铁」，未触发降级。
+- 发现并修复：多轮对话时若历史 assistant 消息以纯文本回填，模型会模仿纯文本而不再输出 JSON（首次实测 5/12 被校验拒绝并降级）；修复为历史 assistant 消息按 `{"reply": "..."}` 的 JSON 结构回填，并在适配器加入 `response_format={"type":"json_object"}`（服务端不支持时自动关闭重试）。修复后 12/12 合法；新增回归测试 `test_prompt_history_wraps_assistant_turns_as_json`，全套 **37 passed**。
 
 ### 六、验收标准对照（规范 §36）
 
 | 验收项 | 结果 | 依据 |
 |---|---|---|
-| 36.1 AI 人格测试 | 已通过（Demo 模式） | `test_dialogue_mock`：7 人回复互不相同，林零 / 小雨 / M-07 风格明显区分；真实 LLM 模式未测试 |
+| 36.1 AI 人格测试 | 已通过（Demo + 真实模型） | `test_dialogue_mock`：7 人回复互不相同；DeepSeek 实测 7 位居民回复风格各异、符合人设 |
 | 36.2 长期记忆测试 | 已通过 | `test_memory_recall`、`test_dialogue_memory_and_gift_via_chat`；桌面 autopilot 对话截图 05/06 |
 | 36.3 游客隔离测试 | 已通过 | `test_session_isolation` |
 | 36.4 NPC 自主行为测试 | 已通过 | `test_npc_action`、`test_npc_schedule_transition`、`test_npc_social_interaction`、`test_dynamic_event`；截图 02 / 18 |
@@ -115,33 +124,33 @@
 ## 已知问题
 
 1. **Docker 容器未能在本机运行**：沙箱阻止 `wsl.exe`，Docker Desktop 无法启动；因此容器构建 / 启动 / 健康检查 / 备份恢复脚本 / `docker compose restart` 的真实执行均未测试，仅完成 `docker compose config` 校验与静态审查。
-2. **真实大模型未联调**：无可用 API Key；LLM 路径用桩适配器验证（输出校验、降级、超时、预算、并发预留），真实服务的响应格式差异可能需要微调提示词或校验规则。
+2. **仅 DeepSeek 一家实测**：DeepSeek `deepseek-chat` 已联调通过（见上）；Qwen / OpenAI / Kimi 等其他 OpenAI 兼容服务未实测，若服务端不支持 `response_format`，适配器会自动关闭 JSON 模式重试。
 3. **Web 版测试环境为无头 Chrome + SwiftShader 软件渲染**：能证明 WebGL2 单线程构建可运行、交互与 API 正常，但不代表真实 GPU 浏览器下的帧率与首屏时间。
 4. **移动端未测试**：虚拟摇杆、触摸交互按钮与自适应布局已实现，但未在手机 / 平板实测。
 5. **自动巡游未完整录制**：7 个镜头状态机已实现并接入 UI，`browser_check` / `autopilot` 未完整跑完一轮巡游。
-6. **字体体积**：为保证 Web 中文显示，`zpix.ttf` 以未压缩方式进入 `index.pck`（4.68MB），使 pck 达到 6.6MB；如需更小体积可引入字体子集化。
+6. **体积**：为保证 Web 中文显示，`zpix.ttf` 以未压缩方式进入 `index.pck`（4.68MB），叠加合并版新增标题页贴图后 pck 为 9.8MB、Web 产物约 40MB；如需更小体积可引入字体子集化与贴图压缩。
 7. **桌面端仅 Windows 实测**：macOS / Linux 桌面运行未验证（Web 版与平台无关）。
 
 ## 性能数据
 
 | 指标 | 目标 | 实测 / 说明 |
 |---|---|---|
-| Web 导出资源 | 尽量 < 40MB | **37MB**（wasm 31.3MB + pck 6.6MB + js 0.28MB + 其他） |
+| Web 导出资源 | 尽量 < 40MB | **约 40MB**（wasm 31.3MB + pck 9.8MB + js 0.28MB + 其他；合并版新增标题页贴图后略超软目标） |
 | 首屏加载 | 指定网络下 < 10 秒 | 未在真实网络测量；本地无头 Chrome（SwiftShader 软件渲染）从打开到标题页可交互约 14 秒，其中 WASM 编译与软件渲染占主要部分，硬件 GPU 下应显著更快（未测试） |
 | 桌面帧率 | 60 FPS | 未用性能工具测量；窗口运行流畅（RTX 5060，GL Compatibility） |
 | 普通 API 响应 | P95 < 200ms | 未做压测；本地单请求（健康检查 / 世界 / NPC）为毫秒级 |
-| AI 对话响应 | 2–8 秒 | Demo 模式 < 100ms；真实模型未测试（超时上限 20 秒，超时自动降级） |
+| AI 对话响应 | 2–8 秒 | DeepSeek 实测 0.50–2.17s（12 次，平均 0.68s，首轮冷启动 2.17s）；Demo 模式 < 100ms；超时上限 20 秒，超时自动降级 |
 | 模型异常超时 | 20 秒内降级 | 配置超时 20 秒 + 最多 2 次尝试；单测用 1 秒超时验证 |
 | 同时访问 | 10 人 | 未做并发压测；单进程 asyncio + SQLite WAL + 6 连接 HTTP 池设计目标 |
 | 后端常驻内存 | < 1GB | 未测量 |
 | 世界暂停后模型调用 | 0 | 暂停直接 return，不进入 tick；单测 `test_world_pause_and_resume` 验证不推进 |
-| pytest 全量耗时 | — | 约 85–90 秒（36 用例） |
+| pytest 全量耗时 | — | 约 55–90 秒（37 用例） |
 | 美术生成耗时 | — | 全部生成约 15 秒 |
 
 ## 未测试项目
 
 - Docker 容器构建、运行、`deploy.sh` / `update.sh` / `backup.sh` / `restore.sh` 的真实执行
-- 真实大模型服务（OpenAI 兼容接口）的在线对话质量、费用与限流表现
+- DeepSeek 以外的其他大模型服务（Qwen / OpenAI / Kimi 等）的在线表现；真实账单费用（未配置单价）
 - 公网域名、Caddy 自动 HTTPS 证书、真实反向代理（Nginx / 宝塔）接入
 - Firefox、Safari、Edge、Android Chrome、iOS Safari
 - 移动端触控（虚拟摇杆、交互按钮、软键盘）

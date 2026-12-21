@@ -61,7 +61,7 @@ NEON TOWN 是一款可以直接在浏览器里游玩的 2D 像素赛博朋克小
 │   │   └── schemas/          # Pydantic v2 模型
 │   ├── data/                 # 角色 / 事件 / 地点图 / 情境对话库（YAML）
 │   ├── prompts/              # dialogue / planning / social / reflection 提示词
-│   ├── tests/                # pytest 自动化测试（36 个用例）
+│   ├── tests/                # pytest 自动化测试（37 个用例）
 │   ├── requirements.txt / requirements-dev.txt
 │   └── Dockerfile
 ├── helloagents-ai-town/      # Godot 4.8 客户端（GDScript）
@@ -133,7 +133,7 @@ LLM_MODEL=你的模型名
 
 | 命令 | 说明 |
 |---|---|
-| `make test` / `cd backend && pytest -q` | 运行后端自动化测试（36 个用例，不调用真实付费模型） |
+| `make test` / `cd backend && pytest -q` | 运行后端自动化测试（37 个用例，不调用真实付费模型） |
 | `make validate` | 校验美术资源与数据配置（角色日程、事件、对话库、导航连通性） |
 | `make art` | 重新生成全部原创像素美术、头像、音频与布局数据 |
 | `make build-web` / `bash tools/export_web.sh` | 导出 Godot Web 版本到 `build/web`（可设 `GODOT_BIN=...`） |
