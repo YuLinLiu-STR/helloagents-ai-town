@@ -21,6 +21,7 @@ const SFX := {
 	"talk": "res://assets/audio/sfx/sfx_talk.wav",
 	"coin": "res://assets/audio/sfx/sfx_coin.wav",
 	"error": "res://assets/audio/sfx/sfx_error.wav",
+	"breath": "res://assets/audio/sfx/sfx_breath.wav",
 	"step": "res://assets/audio/sfx/sfx_step.wav",
 }
 const SCENE_AUDIO := {

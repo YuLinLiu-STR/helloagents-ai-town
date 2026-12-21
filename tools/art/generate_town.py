@@ -91,7 +91,7 @@ def draw_ground(img: Image.Image, d: ImageDraw.ImageDraw):
         d_ellipse(d, (cx - r, cy - r * 0.72, cx + r, cy + r * 0.72), col)
         d_ellipse(d, (cx - r + 3, cy - r * 0.72 + 3, cx + r - 3, cy + r * 0.72 - 3), "#33405F")
     # 花坛（广场四角）
-    for fx, fy in ((560, 560), (980, 560), (560, 760), (980, 760)):
+    for fx, fy in layout.TOWN_FLOWERBEDS:
         d_rect(d, (fx, fy, fx + 40, fy + 28), "#3A4666")
         d_rect(d, (fx + 4, fy + 4, fx + 36, fy + 24), "#2A5A4A")
         for _ in range(10):
@@ -878,14 +878,11 @@ def draw_props(img: Image.Image, glow: Image.Image):
     gd = ImageDraw.Draw(glow, "RGBA")
 
     # 行道树
-    for i, (tx, ty) in enumerate([(120, 470), (470, 470), (930, 470), (1110, 470), (1700, 470), (1880, 470),
-                                  (90, 900), (520, 900), (860, 900), (1150, 900), (1640, 900), (1880, 900),
-                                  (110, 1290), (1050, 1290), (1620, 1290), (1880, 1290)]):
+    for i, (tx, ty) in enumerate(layout.TOWN_TREES):
         tree(d, tx, ty, 54, seed=i)
 
     # 街灯（与 layout.TOWN_LIGHTS 中街灯位置对应）
-    for x, y in [(180, 512), (520, 512), (980, 512), (1700, 512), (420, 928), (900, 928), (1200, 928), (1680, 928),
-                 (300, 1280), (1100, 1280), (1650, 1280)]:
+    for x, y in layout.TOWN_LAMPS:
         street_lamp(d, gd, x, y - 10, 74)
 
     # 广场：喷泉 + 长椅
@@ -934,7 +931,7 @@ def draw_props(img: Image.Image, glow: Image.Image):
     d_rect(d, (1258, 1434, 1282, 1440), "#7A4A3E")
 
     # 花坛与灌木（街道边）
-    for bx, by in [(180, 380), (460, 380), (1050, 380), (1680, 380), (1880, 700), (70, 700), (760, 1420), (1700, 1420)]:
+    for bx, by in layout.TOWN_PLANTERS:
         d_rect(d, (bx - 18, by - 12, bx + 18, by + 4), "#3A4668")
         d_rect(d, (bx - 16, by - 10, bx + 16, by + 2), "#2A5A4A")
         d_ellipse(d, (bx - 14, by - 22, bx + 2, by - 6), "#2F6B4A")

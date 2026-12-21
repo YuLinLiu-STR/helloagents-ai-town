@@ -658,6 +658,110 @@ PLAYER_CHARACTER = {
 }
 
 
+def traveler_step(direction: str, frame: int, sprint: bool) -> Image.Image:
+    """八帧步态，共用旅行者的发型、配色与脚底锚点。"""
+    image = new_rgba((FRAME_W, FRAME_H))
+    d = ImageDraw.Draw(image, "RGBA")
+    ap = PLAYER_CHARACTER["appearance"]
+    skin, coat, scarf = ap["skin"], ap["outfit"], ap["accent"]
+    profile = direction in ("right", "left")
+    back = direction == "up"
+    phase = frame * math.tau / 8
+    swing = math.cos(phase)
+    bounce = ([1, 0, 1, 2] if sprint else [0, 0, 1, 1])[frame % 4]
+    hip = 34 - bounce
+    neck = hip - 13
+    lean = (2 if sprint else 1) if profile else 0
+    cx = 16 + lean
+    draw_shadow(d)
+    # 侧身步态：落地、支撑、蹬地、回收。两脚相隔半周期。
+    feet = ([(6, 0), (2, 0), (-3, 0), (-7, 3), (-8, 6), (-5, 7), (0, 5), (5, 3)]
+            if sprint else [(5, 0), (2, 0), (-1, 0), (-4, 0), (-5, 1), (-2, 3), (1, 3), (4, 2)])
+    for side in (-1, 1):
+        dx, lift = feet[(frame + (4 if side < 0 else 0)) % 8]
+        ankle = 43 - lift
+        x = 16 + dx if profile else 16 + 3 * side
+        start = 16 if profile else x
+        knee = round((x + start) / 2) + (1 + lift // 2 if profile else 0)
+        points = [(start, hip), (knee, hip + 4), (x, ankle - 1)]
+        d_line(d, points, _dark(coat, .52 if side < 0 else .27), 4)
+        d_line(d, points, _light(coat, .05), 1)
+        d_rect(d, (x - 2, ankle - 1, x + 2 + int(profile), ankle + 2), "#171B32")
+        d_rect(d, (x - 1, ankle, x + 2, ankle), "#525D82")
+    def running_arm(near: bool) -> None:
+        # 侧跑时收肘，远侧手臂由躯干遮挡，避免两只手在胸前重叠。
+        a = -swing if near else swing
+        sx = cx - 2 if near else cx + 3
+        ex = sx - 2 + round(3 * a)
+        hx = ex + 4 + round(a)
+        hy = neck + 7 - round(2 * a)
+        points = [(sx, neck + 3), (ex, neck + 8), (hx, hy)]
+        d_line(d, points, _dark(coat, .35), 4)
+        d_line(d, points, _light(coat, .2) if near else coat, 3)
+        d_rect(d, (hx - 1, hy, hx + 1, hy + 2), skin if near else _dark(skin, .2))
+
+    if profile and sprint:
+        running_arm(False)
+    # 斜肩、外套与反向摆臂。
+    for y in range(14):
+        x = cx - round(lean * y / 13)
+        d_rect(d, (x - 6, neck + y, x + 5, neck + y), coat)
+        d_px(d, x - 6, neck + y, _light(coat, .27))
+        d_px(d, x + 5, neck + y, _dark(coat, .32))
+    d_rect(d, (10, hip, 21, hip + 1), _dark(coat, .36))
+    if profile and sprint:
+        running_arm(True)
+    else:
+        for side in (-1, 1):
+            a = -side * swing
+            if profile:
+                sx = cx - 2 if side == 1 else cx + 3
+                ex = sx + round(a * 4) - 1
+                hx = ex + 2 + round(a * 2)
+                hy = neck + 11 - round(2 * a)
+            else:
+                sx = cx + side * 7
+                ex = sx + side
+                hx = ex - side * (3 if sprint else 1)
+                hy = neck + (8 if sprint else 11) + round(a * (4 if sprint else 2))
+            d_line(d, [(sx, neck + 3), (ex, neck + 8), (hx, hy)], _light(coat, .14), 3)
+            d_rect(d, (hx - 1, hy, hx + 1, hy + 2), skin)
+    # 围巾尾巴随落脚稍慢一拍。
+    if profile:
+        end = 2 if sprint else 5
+        wave = [0, 1, 2, 1, 0, -1, -2, -1][frame]
+        tail = [(cx - 5, neck + 1), (8, neck + 3), (end, neck + (2 if sprint else 7) + wave)]
+        d_line(d, tail, "#CE783C", 4)
+        d_line(d, tail, scarf, 2)
+    else:
+        x = cx + 4 + round(1.5 * swing)
+        d_line(d, [(cx + 3, neck + 1), (x, neck + 9)], scarf, 3)
+    d_rect(d, (cx - 6, neck, cx + 5, neck + 3), scarf)
+    d_rect(d, (cx - 6, neck + 1, cx + 5, neck + 2), "#FFE9A8")
+    top = neck - 13
+    if back:
+        d_rect(d, (cx - 7, top + 2, cx + 6, neck - 1), ap["hair"])
+        _draw_hair_top(d, PLAYER_CHARACTER, cx - 7, cx + 6, top, "up")
+    else:
+        d_rect(d, (cx - 6, top + 3, cx + 5, neck - 1), skin)
+        _draw_hair_front(d, PLAYER_CHARACTER, cx - 7, cx + 6, top, neck, "right" if profile else "down")
+        for eye in ([2] if profile else [-3, 2]):
+            _draw_eye(d, cx + eye, top + 8, "#1B2236", False, "player")
+        if profile:
+            d_rect(d, (cx - 6, top + 5, cx - 3, top + 10), ap["hair"])
+            d_rect(d, (cx - 3, top + 9, cx - 2, top + 10), skin)
+    return image.transpose(Image.FLIP_LEFT_RIGHT) if direction == "left" else image
+
+
+def make_traveler_motion() -> None:
+    sheet = new_rgba((16 * FRAME_W, 4 * FRAME_H))
+    for row, direction in enumerate(DIRS):
+        for col in range(16):
+            frame = traveler_step(direction, col % 8, col >= 8)
+            sheet.alpha_composite(frame, (col * FRAME_W, row * FRAME_H))
+    sheet.save(OUT_CHARS / "player_motion.png")
+
+
 def main():
     OUT_CHARS.mkdir(parents=True, exist_ok=True)
     OUT_PORTRAITS.mkdir(parents=True, exist_ok=True)
@@ -668,6 +772,7 @@ def main():
         portrait.save(OUT_PORTRAITS / f"{ch['id']}.png")
         print("character", ch["id"], sheet.size, portrait.size)
     # 玩家角色（独立的旅行者造型）
+    make_traveler_motion()
     psheet = make_character_sheet(PLAYER_CHARACTER)
     psheet.save(OUT_CHARS / "player.png")
     make_portrait(PLAYER_CHARACTER).save(OUT_PORTRAITS / "player.png")

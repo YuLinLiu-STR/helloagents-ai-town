@@ -10,6 +10,11 @@ var _ai_label: Label
 var _conn_label: Label
 var _energy_bar: ProgressBar
 var _energy_label: Label
+var _shown_stamina := -1.0
+var _stamina_row: HBoxContainer
+var _stamina_bar: ProgressBar
+var _stamina_label: Label
+var _stamina_title: Label
 var _credit_label: Label
 var _mode_play: Button
 var _mode_observe: Button
@@ -112,6 +117,7 @@ func _build_status_panel() -> void:
 	var row1 := HBoxContainer.new()
 	row1.add_theme_constant_override("separation", 8)
 	var e_lbl := UIKit.label("ENERGY", 13, UIKit.C_GREEN)
+	e_lbl.custom_minimum_size.x = 54
 	row1.add_child(e_lbl)
 	_energy_bar = UIKit.bar(80.0, 100.0, UIKit.C_GREEN, 130.0, 12.0)
 	row1.add_child(_energy_bar)
@@ -119,8 +125,36 @@ func _build_status_panel() -> void:
 	row1.add_child(_energy_label)
 	vb.add_child(row1)
 
+	_stamina_row = HBoxContainer.new()
+	_stamina_row.add_theme_constant_override("separation", 8)
+	_stamina_title = UIKit.label("耐力", 13, UIKit.C_CYAN)
+	_stamina_title.custom_minimum_size.x = 54
+	_stamina_row.add_child(_stamina_title)
+	_stamina_bar = UIKit.bar(100.0, GameManager.STAMINA_MAX, UIKit.C_CYAN, 130.0, 12.0)
+	_stamina_bar.step = 0.1
+	_stamina_row.add_child(_stamina_bar)
+	_stamina_label = UIKit.label("100", 13, UIKit.C_TEXT)
+	_stamina_label.custom_minimum_size.x = 26
+	_stamina_row.add_child(_stamina_label)
+	vb.add_child(_stamina_row)
+	_refresh_stamina()
+
 	_credit_label = UIKit.label("CREDIT  ¥ 120", 15, UIKit.C_YELLOW)
 	vb.add_child(_credit_label)
+
+
+func _refresh_stamina() -> void:
+	var value := GameManager.stamina
+	_shown_stamina = value
+	var color := UIKit.C_YELLOW if value < GameManager.RECOVERY_THRESHOLD else UIKit.C_CYAN
+	if GameManager.exhausted:
+		color = UIKit.C_DANGER
+	_stamina_title.text = "喘气" if GameManager.exhausted else "耐力"
+	_stamina_title.add_theme_color_override("font_color", color)
+	_stamina_bar.value = value
+	_stamina_label.text = str(ceili(value))
+	var fill := _stamina_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	fill.bg_color = color
 
 
 func _build_minimap() -> void:
@@ -277,6 +311,7 @@ func _on_touch_interact() -> void:
 
 
 func _on_mode_changed(mode: String) -> void:
+	_stamina_row.visible = mode == "play"
 	_style_mode_button(_mode_play, mode == "play", UIKit.C_CYAN)
 	_style_mode_button(_mode_observe, mode == "observe", UIKit.C_PURPLE)
 
@@ -317,7 +352,7 @@ func _on_interaction_changed(hint: Dictionary) -> void:
 func _refresh_hint_visibility() -> void:
 	if _hint_panel == null:
 		return
-	_hint_panel.visible = (not _last_hint.is_empty()) and not GameManager.dialogue_open and GameManager.mode == "play" and _last_hint.get("type", "") != "object"
+	_hint_panel.visible = (not _last_hint.is_empty()) and not GameManager.dialogue_open and GameManager.mode == "play"
 
 
 func show_toast(text: String) -> void:
@@ -339,6 +374,18 @@ func _on_event_ended(data: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	# 室内门就在屏幕下沿，提示避开玩家身体。
+	if _hint_panel.visible and is_instance_valid(SceneManager.current_scene):
+		var actor: Node2D = SceneManager.current_scene.player
+		if is_instance_valid(actor):
+			var feet := actor.get_global_transform_with_canvas().origin
+			var over_hint := feet.y > size.y - 116.0 and absf(feet.x - size.x * 0.5) < 176.0
+			var top := -206.0 if over_hint else -108.0
+			if _hint_panel.offset_top != top:
+				_hint_panel.offset_top = top
+				_hint_panel.offset_bottom = top + 36.0
+	if _stamina_row.visible and GameManager.stamina != _shown_stamina:
+		_refresh_stamina()
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
 		if _toast_timer <= 0.0:

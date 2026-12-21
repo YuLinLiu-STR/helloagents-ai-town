@@ -23,7 +23,7 @@ var _npc_id: String = ""
 var _sending: bool = false
 var _typing_tween: Tween
 var _typing_label_node: Label
-var _history_loaded: bool = false
+var _revision := 0
 
 
 func _ready() -> void:
@@ -169,11 +169,14 @@ func _build() -> void:
 func open(npc_id: String) -> void:
 	if _sending:
 		return
+	_revision += 1
 	_npc_id = npc_id
+	GameManager.dialogue_partner = npc_id
 	visible = true
 	GameManager.set_dialogue_open(true)
 	var ch: Dictionary = WorldState.characters.get(npc_id, {})
 	var color := Color(str(ch.get("theme_color", "#00F5FF")))
+	_name_label.add_theme_color_override("font_color", color)
 	_avatar.texture = UIKit.texture("res://assets/portraits/%s.png" % npc_id)
 	_name_label.text = str(ch.get("name", npc_id))
 	_job_label.text = str(ch.get("occupation", ""))
@@ -195,8 +198,11 @@ func open(npc_id: String) -> void:
 func close() -> void:
 	if not visible:
 		return
+	_revision += 1
+	_skip_typing()
 	visible = false
 	_sending = false
+	GameManager.dialogue_partner = ""
 	GameManager.set_dialogue_open(false)
 	_input_edit.release_focus()
 	AudioManager.play_sfx("close")
@@ -228,9 +234,10 @@ func _build_quick_replies(ch: Dictionary) -> void:
 
 
 func _load_history() -> void:
+	var revision := _revision
 	var npc := _npc_id
 	var res: Dictionary = await NetworkManager.api_get("/api/v1/dialogue/%s" % npc)
-	if npc != _npc_id or not visible:
+	if revision != _revision or not visible:
 		return
 	if bool(res.get("success", false)):
 		var msgs: Array = res.get("data", {}).get("messages", [])
@@ -239,7 +246,7 @@ func _load_history() -> void:
 			var ch: Dictionary = WorldState.characters.get(npc, {})
 			var greeting := str(ch.get("greeting", "……"))
 			if not _sending:
-				_add_bubble(str(ch.get("name", npc)), greeting, false, Color(str(ch.get("theme_color", "#00F5FF"))), false)
+				_add_bubble(str(ch.get("name", npc)), greeting, false, Color(str(ch.get("theme_color", "#00F5FF"))), true)
 		else:
 			for m in msgs:
 				var is_player := str(m.get("role", "")) == "user"
@@ -248,12 +255,15 @@ func _load_history() -> void:
 		_scroll_to_bottom()
 	# 同步关系与情绪
 	await _refresh_relationship()
+	if revision != _revision:
+		return
 	_emotion_label.text = "心情：" + UIKit.emotion_label(_current_emotion())
 
 
 func _refresh_relationship() -> void:
+	var revision := _revision
 	var res: Dictionary = await NetworkManager.api_get("/api/v1/relationships")
-	if not bool(res.get("success", false)):
+	if revision != _revision or not bool(res.get("success", false)):
 		return
 	var player_rels: Array = res.get("data", {}).get("player", [])
 	for r in player_rels:
@@ -285,6 +295,7 @@ func _on_send_pressed() -> void:
 		return
 	var text := _input_edit.text.strip_edges()
 	if text == "":
+		_skip_typing()
 		return
 	_input_edit.text = ""
 	_send(text)
@@ -295,6 +306,10 @@ func _send(text: String) -> void:
 		return
 	if text.length() > 300:
 		text = text.substr(0, 300)
+	# 关闭、换人或发送后，过期的历史请求不能覆盖新消息。
+	_revision += 1
+	var revision := _revision
+	_skip_typing()
 	_sending = true
 	_send_btn.disabled = true
 	_input_edit.editable = false
@@ -306,6 +321,8 @@ func _send(text: String) -> void:
 	var res: Dictionary = await NetworkManager.api_post("/api/v1/dialogue", {
 		"request_id": request_id, "npc_id": _npc_id, "message": text,
 	}, 36.0)
+	if revision != _revision:
+		return
 	_typing_label.text = ""
 	_sending = false
 	_send_btn.disabled = false
@@ -363,7 +380,9 @@ func _add_bubble(speaker: String, text: String, is_player: bool, color: Color, a
 	lbl.add_theme_constant_override("line_spacing", 4)
 	# 限制最大宽度
 	var max_w := 560.0
-	lbl.custom_minimum_size.x = minf(max_w, maxf(60.0, float(text.length()) * 17.0))
+	var font := lbl.get_theme_font("font")
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	lbl.custom_minimum_size.x = clampf(ceilf(width) + 6.0, 60.0, max_w)
 	vb.add_child(lbl)
 	_messages.add_child(row)
 	if animate:

@@ -12,7 +12,7 @@ GAME = ROOT / "helloagents-ai-town"
 ASSETS = GAME / "assets"
 
 REQUIRED = {
-    "characters": (["zero", "rain", "chen", "summer", "m07", "echo", "pixel", "player"], (320, 192)),
+    "characters": (["zero", "rain", "chen", "summer", "m07", "echo", "pixel", "player", "player_motion"], (320, 192)),
     "portraits": (["zero", "rain", "chen", "summer", "m07", "echo", "pixel", "player"], (128, 128)),
     "tilesets": (["town_bg", "town_glow", "office_bg", "office_glow", "cafe_bg", "cafe_glow", "apartment_bg",
                   "apartment_glow", "bar_bg", "bar_glow"], None),
@@ -21,9 +21,10 @@ REQUIRED = {
     "fonts": (["zpix"], None),
     "audio/bgm": (["bgm_town", "bgm_indoor", "bgm_cafe", "bgm_bar"], None),
     "audio/ambient": (["ambient_street", "ambient_office", "ambient_cafe", "ambient_room", "ambient_bar"], None),
-    "audio/sfx": (["sfx_click", "sfx_open", "sfx_close", "sfx_talk", "sfx_coin", "sfx_error", "sfx_step"], None),
+    "audio/sfx": (["sfx_click", "sfx_open", "sfx_close", "sfx_talk", "sfx_coin", "sfx_error", "sfx_step", "sfx_breath"], None),
 }
 EXPECTED_SIZES = {
+    "player_motion": (512, 192),
     "town_bg": (2048, 1536), "town_glow": (2048, 1536),
     "office_bg": (960, 640), "cafe_bg": (832, 576), "apartment_bg": (640, 448), "bar_bg": (832, 576),
 }
@@ -46,7 +47,7 @@ def main() -> int:
             checked += 1
             if p.suffix == ".png":
                 with Image.open(p) as im:
-                    if size and im.size != size:
+                    if name not in EXPECTED_SIZES and size and im.size != size:
                         errors.append(f"尺寸不符: {p.name} {im.size} != {size}")
                     if name in EXPECTED_SIZES and im.size != EXPECTED_SIZES[name]:
                         errors.append(f"尺寸不符: {p.name} {im.size} != {EXPECTED_SIZES[name]}")

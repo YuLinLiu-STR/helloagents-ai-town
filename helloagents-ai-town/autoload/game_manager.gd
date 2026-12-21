@@ -4,10 +4,20 @@ extends Node
 var mode: String = "title"          # title / play / observe
 var player_scene: String = "town"
 var player_pos: Vector2 = Vector2(784, 836)
+
+# 冲刺耐力属于本地角色，进出房间时保留。与会话精力分开计算。
+const STAMINA_MAX := 100.0
+const RECOVERY_THRESHOLD := 30.0
+const SPRINT_RANGE := 525.0
+var stamina := STAMINA_MAX
+var exhausted := false
+var _rest_delay := 0.0
+
 var player_energy: int = 80
 var player_credit: int = 120
 var player_nickname: String = "旅行者"
 var dialogue_open: bool = false
+var dialogue_partner := ""
 var observer_follow: String = ""
 var selected_npc: String = ""
 var auto_tour: bool = false
@@ -49,6 +59,21 @@ func set_mode(new_mode: String) -> void:
 	if mode != "observe":
 		set_auto_tour(false, false)
 	EventBus.mode_changed.emit(mode)
+
+
+func update_stamina(delta: float, distance: float, sprinting: bool) -> void:
+	if sprinting and distance > 0.001 and not exhausted:
+		stamina = maxf(0.0, stamina - distance * STAMINA_MAX / SPRINT_RANGE)
+		_rest_delay = 0.65
+		if stamina <= 0.0:
+			exhausted = true
+			AudioManager.play_sfx("breath", 0.46)
+	elif _rest_delay > 0.0:
+		_rest_delay -= delta
+	elif stamina < STAMINA_MAX:
+		stamina = minf(STAMINA_MAX, stamina + delta * (14.0 if distance > 0.001 else 22.0))
+		if stamina >= RECOVERY_THRESHOLD:
+			exhausted = false
 
 
 func set_dialogue_open(is_open: bool) -> void:

@@ -267,16 +267,70 @@ func can_walk(pos: Vector2) -> bool:
 			break
 	if not inside:
 		return false
-	var rad := 9.0
+	var rad := Vector2(8, 5)
 	for b in blockers:
-		if pos.x > b.position.x - rad and pos.x < b.end.x + rad and pos.y > b.position.y - rad and pos.y < b.end.y + rad:
+		if (pos.x > b.position.x - rad.x and pos.x < b.end.x + rad.x
+				and pos.y > b.position.y - rad.y and pos.y < b.end.y + rad.y):
 			return false
 	return true
+
+
+# 静态障碍分轴滑动。人物只在脚下占位，头发、肩膀可以前后遮挡。
+func move_player(origin: Vector2, motion: Vector2, sprint: bool) -> Vector2:
+	var dest := origin
+	if can_walk(dest + Vector2(motion.x, 0)):
+		dest.x += motion.x
+	if can_walk(dest + Vector2(0, motion.y)):
+		dest.y += motion.y
+	if dest == origin:
+		return origin
+	for npc in npc_nodes.values():
+		var radius: Vector2 = npc.contact_radius()
+		var rel := (dest - Vector2(npc.position)) / radius
+		if rel.length_squared() >= 1.0:
+			continue
+		var prev := (origin - Vector2(npc.position)) / radius
+		if rel.length_squared() >= prev.length_squared():
+			continue  # 服务器校正造成重叠时仍可退开
+		npc.react_to_bump(sprint)
+		var edge: Vector2 = npc.position + rel.normalized() * radius
+		if prev.length_squared() < 0.999 or not can_walk(edge):
+			return origin
+		dest = edge
+	return dest
 
 
 # ---------------------------------------------------------------------------
 # NPC 管理
 # ---------------------------------------------------------------------------
+# 同一个地点可有多位居民。按生成顺序预留站位，只调整表现层。
+const STANDING_OFFSETS := [
+	Vector2.ZERO, Vector2(32, 0), Vector2(-32, 0), Vector2(0, 24),
+	Vector2(32, 24), Vector2(-32, 24), Vector2(0, -24),
+	Vector2(32, -24), Vector2(-32, -24),
+]
+
+
+func _arrange_residents() -> void:
+	var reserved: Array[Vector2] = []
+	for npc in npc_nodes.values():
+		var anchor: Vector2 = npc.server_pos
+		npc.standing_offset = Vector2.ZERO
+		for shift in STANDING_OFFSETS:
+			var candidate: Vector2 = anchor + shift
+			if shift != Vector2.ZERO and not can_walk(candidate):
+				continue
+			var free_space := true
+			for spot in reserved:
+				if absf(candidate.x - spot.x) < 23.0 and absf(candidate.y - spot.y) < 17.0:
+					free_space = false
+					break
+			if free_space:
+				npc.standing_offset = shift
+				break
+		reserved.append(anchor + Vector2(npc.standing_offset))
+
+
 func _spawn_npc(nid: String) -> void:
 	if npc_nodes.has(nid):
 		return
@@ -287,8 +341,11 @@ func _spawn_npc(nid: String) -> void:
 		return
 	var inst := NPC_SCENE.instantiate()
 	ysort.add_child(inst)
+	inst.world_scene = self
 	inst.setup(nid, WorldState.characters.get(nid, {}), nd)
 	npc_nodes[nid] = inst
+	_arrange_residents()
+	inst.position += inst.standing_offset
 	inst.clicked.connect(_on_npc_clicked)
 	if GameManager.mode == "observe" and GameManager.observer_follow == nid and observer_cam != null:
 		observer_cam.set_follow(inst, nid)
@@ -318,12 +375,14 @@ func _on_npc_position(payload: Dictionary) -> void:
 				npc_nodes[nid].set_server_position(Vector2(float(item.get("x", 0.0)), float(item.get("y", 0.0))), str(item.get("facing", "down")))
 		elif npc_nodes.has(nid):
 			_remove_npc(nid)
+	_arrange_residents()
 
 
 func _remove_npc(nid: String) -> void:
 	if npc_nodes.has(nid):
 		var n: Node = npc_nodes[nid]
 		npc_nodes.erase(nid)
+		_arrange_residents()
 		if is_instance_valid(n):
 			n.queue_free()
 
@@ -343,6 +402,8 @@ func _on_npc_action(payload: Dictionary) -> void:
 			_spawn_npc(nid)
 		if npc_nodes.has(nid):
 			npc_nodes[nid].apply_action(payload)
+			if payload.has("position"):
+				_arrange_residents()
 	else:
 		_remove_npc(nid)
 
@@ -367,7 +428,13 @@ func _on_mode_changed(_mode: String) -> void:
 	_apply_mode()
 
 
-func _on_dialogue_state(_open: bool) -> void:
+func _on_dialogue_state(open: bool) -> void:
+	var partner := get_npc_node(GameManager.dialogue_partner)
+	var near := open and GameManager.mode == "play" and partner != null and player.position.distance_to(partner.position) < 60.0
+	if near:
+		player.look_at_actor(partner.position - player.position)
+		partner.face_player()
+	player.frame_dialogue(partner if near else null)
 	_update_interaction(true)
 
 
@@ -535,23 +602,28 @@ func _find_interaction() -> Dictionary:
 	var ppos: Vector2 = player.position
 	# 1) NPC
 	var best_npc := ""
-	var best_d := 58.0
+	var best_d := INF
+	var forward: Vector2 = {"up": Vector2.UP, "left": Vector2.LEFT, "right": Vector2.RIGHT, "down": Vector2.DOWN}[player.facing]
 	for nid in npc_nodes.keys():
 		var node: Node2D = npc_nodes[nid]
 		if node == null or not is_instance_valid(node):
 			continue
 		var d: float = ppos.distance_to(node.position)
-		if d < best_d:
-			best_d = d
+		if d >= 58.0:
+			continue
+		var score := d - forward.dot(ppos.direction_to(node.position)) * 15.0
+		if score < best_d:
+			best_d = score
 			best_npc = nid
-	if best_npc != "":
-		var nm := WorldState.npc_name(best_npc)
-		return {"type": "npc", "id": best_npc, "name": nm, "hint": "[E] 与 %s 交谈" % nm}
 	# 2) 门
 	for door in data.get("doors", []):
 		var dp: Array = door.get("pos", [0, 0])
 		var dpos := Vector2(float(dp[0]), float(dp[1]))
-		if ppos.distance_to(dpos + Vector2(0, 14)) < 52.0:
+		var entry := dpos + Vector2(0, 14)
+		var distance := ppos.distance_to(entry)
+		# 居民在门旁时，朝向门口也可以进出。
+		var score := distance - forward.dot(ppos.direction_to(entry)) * 15.0
+		if distance < 52.0 and score < best_d:
 			var available := bool(door.get("available", false))
 			var dname := str(door.get("name", ""))
 			if available:
@@ -561,6 +633,9 @@ func _find_interaction() -> Dictionary:
 					"target_scene": str(door.get("target_scene", "")), "target_spot": str(door.get("target_spot", ""))}
 			return {"type": "door", "id": str(door.get("id", "")), "name": dname,
 				"hint": "[E] 查看 %s" % dname, "available": false}
+	if best_npc != "":
+		var nm := WorldState.npc_name(best_npc)
+		return {"type": "npc", "id": best_npc, "name": nm, "hint": "[E] 与 %s 交谈" % nm}
 	# 3) 可交互物体（室内 spot）
 	if indoor:
 		var best_obj := {}
@@ -595,12 +670,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _do_interact() -> void:
+	if player == null or not player.accepts_input():
+		return
+	_update_interaction(false)
 	if current_hint.is_empty():
 		return
 	var hint := current_hint
 	match str(hint.get("type", "")):
 		"npc":
-			AudioManager.play_sfx("open")
 			EventBus.dialogue_requested.emit(str(hint.get("id", "")))
 		"door":
 			if bool(hint.get("available", false)):

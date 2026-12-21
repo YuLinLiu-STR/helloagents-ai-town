@@ -10,6 +10,11 @@ var _app_buttons: Dictionary = {}
 var _current_tab: String = "messages"
 var _loading: bool = false
 var _loaded_tabs: Dictionary = {}
+const MAP_VIEW := preload("res://scripts/ui/minimap.gd")
+var _map_scene := ""
+var _map_roster: VBoxContainer
+var _map_signature := ""
+var _map_dirty := true
 
 const APPS := [["messages", "消息", "C_CYAN"], ["map", "地图", "C_GREEN"], ["friends", "好友", "C_PINK"],
 	["tasks", "任务", "C_YELLOW"], ["news", "新闻", "C_PURPLE"], ["settings", "设置", "C_TEXT2"]]
@@ -20,6 +25,16 @@ func _ready() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
+	EventBus.npc_scene_changed.connect(func(_id, _sid): _map_dirty = true)
+	EventBus.world_snapshot.connect(func(_data): _map_dirty = true)
+	EventBus.npc_list_updated.connect(func(): _map_dirty = true)
+	EventBus.scene_changed.connect(_on_map_scene_changed)
+
+
+func _on_map_scene_changed(sid: String) -> void:
+	if visible and _current_tab == "map":
+		_map_scene = sid
+		_render("map")
 
 
 func _build() -> void:
@@ -112,6 +127,8 @@ func close() -> void:
 func _process(_delta: float) -> void:
 	if not visible:
 		return
+	if _current_tab == "map" and _map_dirty:
+		_refresh_map_roster()
 	var w: Dictionary = WorldState.world
 	if not w.is_empty():
 		_time_label.text = UIKit.format_time(int(w.get("hour", 0)), int(w.get("minute", 0)))
@@ -127,6 +144,9 @@ func _on_app(app: String) -> void:
 
 
 func _switch(tab: String) -> void:
+	if tab == "map":
+		_map_scene = GameManager.player_scene
+	_scroll.scroll_vertical = 0
 	_current_tab = tab
 	for k in _app_buttons.keys():
 		var b: Button = _app_buttons[k]
@@ -204,31 +224,97 @@ func _render_messages() -> void:
 
 func _render_map() -> void:
 	_loading = false
-	_clear()
-	_note("当前位置：%s" % UIKit.scene_label(GameManager.player_scene), UIKit.C_YELLOW)
-	_note("坐标：(%.0f, %.0f)  ·  主界面右上角小地图可查看实时位置与居民分布。" % [GameManager.player_pos.x, GameManager.player_pos.y])
-	_content.add_child(UIKit.label("", 4))
-	for sid in ["town", "office", "cafe", "apartment", "bar", "clinic", "ai_lab", "store", "repair", "metro"]:
-		var card := UIKit.panel(Color(0.09, 0.11, 0.21, 0.95), Color(0.2, 0.26, 0.42, 1.0), 8, 8)
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 8)
-		card.add_child(hb)
-		var accessible: bool = str(sid) in ["town", "office", "cafe", "apartment", "bar"]
-		var col: Color = UIKit.C_CYAN if accessible else UIKit.C_TEXT2
-		hb.add_child(UIKit.label(UIKit.scene_label(sid), 15, col))
-		var sp := Control.new()
-		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(sp)
-		hb.add_child(UIKit.label("可进入" if accessible else "外观展示", 12, UIKit.C_GREEN if accessible else UIKit.C_TEXT2))
-		_content.add_child(card)
-		# 该场景内的居民
-		var inside: Array = WorldState.npcs_in_scene(sid)
-		if not inside.is_empty():
-			var names: Array = []
-			for nid in inside:
-				names.append(WorldState.npc_name(nid))
-			var nl := UIKit.label("  居民：" + "、".join(PackedStringArray(names)), 12, UIKit.C_TEXT2)
-			_content.add_child(nl)
+	_content_title.text = "当前位置   %s    (%d, %d)" % [
+		UIKit.scene_label(GameManager.player_scene), GameManager.player_pos.x, GameManager.player_pos.y]
+	var locations := HBoxContainer.new()
+	locations.add_theme_constant_override("separation", 4)
+	_content.add_child(locations)
+	for sid in MAP_VIEW.SHORT_NAMES:
+		var active: bool = sid == _map_scene
+		var btn := UIKit.button(MAP_VIEW.SHORT_NAMES[sid], UIKit.C_CYAN if active else UIKit.C_TEXT2, 13, 4, 4)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.pressed.connect(_select_location.bind(sid))
+		locations.add_child(btn)
+	var view := MAP_VIEW.new()
+	view.preview_scene = _map_scene
+	_content.add_child(view)
+	var key := HBoxContainer.new()
+	key.add_theme_constant_override("separation", 16)
+	_content.add_child(key)
+	if _map_scene == GameManager.player_scene:
+		key.add_child(UIKit.label("● 你", 12, UIKit.C_YELLOW))
+	key.add_child(UIKit.label("□ 出入口", 12, UIKit.C_GREEN))
+	key.add_child(UIKit.label("头像 · 在场居民", 12, UIKit.C_TEXT2))
+	_map_roster = VBoxContainer.new()
+	_content.add_child(_map_roster)
+	_map_signature = ""
+	_refresh_map_roster()
+	if _map_scene == "town":
+		var closed := PackedStringArray()
+		for door in SceneManager.scene_data("town").get("doors", []):
+			if not door.get("available", false):
+				closed.append(str(door["name"]))
+		_note("暂未开放  " + "、".join(closed))
+
+
+func _select_location(sid: String) -> void:
+	if sid == _map_scene:
+		return
+	_map_scene = sid
+	_scroll.scroll_vertical = 0
+	_render("map")
+
+
+func _refresh_map_roster() -> void:
+	_map_dirty = false
+	var state := PackedStringArray()
+	for nid in WorldState.NPC_ORDER:
+		state.append(WorldState.npc_scene(nid) if WorldState.npcs.has(nid) else "")
+	var signature := _map_scene + "|" + "|".join(state)
+	if signature == _map_signature:
+		return
+	_map_signature = signature
+	for c in _map_roster.get_children():
+		c.queue_free()
+	var present := WorldState.npcs_in_scene(_map_scene)
+	var away := []
+	for nid in WorldState.NPC_ORDER:
+		if nid in present or not WorldState.npcs.has(nid):
+			continue
+		var profile: Dictionary = WorldState.characters.get(nid, {})
+		if _map_scene != "town" and _map_scene in [profile.get("workplace"), profile.get("home")]:
+			away.append(nid)
+	var heading := "%s  ·  在场 %d 人" % [UIKit.scene_label(_map_scene), present.size()]
+	_map_roster.add_theme_constant_override("separation", 6)
+	_map_roster.add_child(UIKit.sep(UIKit.C_BORDER))
+	_map_roster.add_child(UIKit.label(heading, 14, UIKit.C_CYAN))
+	for nid in present:
+		_map_person(nid, true)
+	if not away.is_empty():
+		_map_roster.add_child(UIKit.label("常驻居民  ·  目前在别处", 13, UIKit.C_TEXT2))
+		for nid in away:
+			_map_person(nid, false)
+
+
+func _map_person(nid: String, present: bool) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	_map_roster.add_child(row)
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = Vector2(26, 26)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.texture = UIKit.texture("res://assets/portraits/%s.png" % nid)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	row.add_child(icon)
+	var color := WorldState.npc_color(nid) if present else UIKit.C_TEXT2
+	row.add_child(UIKit.label(WorldState.npc_name(nid), 14, color))
+	var profile: Dictionary = WorldState.characters.get(nid, {})
+	var job := UIKit.label(str(profile.get("occupation", "")), 13, UIKit.C_TEXT2)
+	job.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(job)
+	if not present:
+		var where := str(MAP_VIEW.SHORT_NAMES.get(WorldState.npc_scene(nid), "外出"))
+		row.add_child(UIKit.label("在" + where, 13, UIKit.C_TEXT))
 
 
 func _render_friends() -> void:

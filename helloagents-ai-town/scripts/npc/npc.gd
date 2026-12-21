@@ -3,11 +3,31 @@ extends Node2D
 
 signal clicked(npc_id: String, double_click: bool)
 
+var world_scene: Node
+var _in_contact := false
+var _bump_cooldown := 0.0
+var _reaction := 0.0
+var _reaction_length := 0.32
+var _bump_index := 0
+var _bump_speech := false
+
+# 本地擦碰不写入居民记忆，也不打断服务端的对话事件。
+const BUMP_LINES := {
+	"zero": ["哎，注意看路呀！", "差点把思路撞没了…"],
+	"rain": ["小心，画稿要掉啦！", "慢点，借过一下。"],
+	"chen": ["当心脚下。", "别急，路还长呢。"],
+	"summer": ["哎呀，咖啡差点洒了！", "慢点走，小心烫！"],
+	"m07": ["检测到碰撞。请绕行。", "请保持安全距离。"],
+	"echo": ["哎，慢半拍！", "差点跟丢节奏了。"],
+	"pixel": ["喵？！", "喵呜…"],
+}
+
 var npc_id: String = ""
 var character: Dictionary = {}
 var is_cat: bool = false
 var theme_color: Color = Color("00F5FF")
 var server_pos: Vector2 = Vector2.ZERO
+var standing_offset := Vector2.ZERO
 var facing: String = "down"
 var action: String = "idle"
 var action_label: String = "发呆"
@@ -34,7 +54,7 @@ const EMOTION_ICON_COLORS := {
 func setup(p_npc_id: String, p_character: Dictionary, state: Dictionary) -> void:
 	npc_id = p_npc_id
 	character = p_character
-	is_cat = bool(character.get("is_cat", false))
+	is_cat = bool(character.get("is_cat", npc_id == "pixel"))
 	theme_color = Color(str(character.get("theme_color", "#00F5FF")))
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
@@ -78,6 +98,7 @@ func setup(p_npc_id: String, p_character: Dictionary, state: Dictionary) -> void
 	# 气泡
 	bubble = PanelContainer.new()
 	bubble.name = "SpeechBubble"
+	bubble.z_index = 4
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := UIKit.stylebox(Color(0.06, 0.08, 0.16, 0.95), theme_color, 6, 2, 6)
 	bubble.add_theme_stylebox_override("panel", sb)
@@ -153,6 +174,7 @@ func set_server_position(pos: Vector2, p_facing: String) -> void:
 func show_speech(text: String, duration: float = 3.2) -> void:
 	if text == "":
 		return
+	_bump_speech = false
 	bubble_label.text = text
 	bubble.visible = true
 	bubble.reset_size()
@@ -169,30 +191,99 @@ func _on_click_area_input(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		clicked.emit(npc_id, is_double)
 
 
+func contact_radius() -> Vector2:
+	return Vector2(17, 11) if is_cat else Vector2(20, 14)
+
+
+func _turn(dir: Vector2) -> void:
+	if absf(dir.x) > absf(dir.y):
+		facing = "right" if dir.x > 0 else "left"
+	elif not dir.is_zero_approx():
+		facing = "down" if dir.y > 0 else "up"
+
+
+func face_player() -> void:
+	_turn(world_scene.player.position - position)
+	if _bump_speech:
+		bubble.visible = false
+		_speech_timer = 0.0
+		_bump_speech = false
+
+
+func react_to_bump(sprint: bool) -> void:
+	if _in_contact:
+		return
+	_in_contact = true
+	if _bump_cooldown > 0.0 or _speech_timer > 0.0 or action == "sleep":
+		return
+	_bump_cooldown = 3.5
+	_reaction_length = 0.4 if sprint else 0.28
+	_reaction = _reaction_length
+	_turn(world_scene.player.position - position)
+	var lines: Array = BUMP_LINES.get(npc_id, ["注意看路呀！"])
+	show_speech(lines[_bump_index % lines.size()], 1.85)
+	_bump_speech = true
+	_bump_index += 1
+
+
+# 仅调整本地插值路径，绕过玩家后继续追随服务端坐标。
+func _avoid_player(dest: Vector2, step: float) -> Vector2:
+	var center: Vector2 = world_scene.player.position
+	var radius := contact_radius()
+	var rel := (dest - center) / radius
+	if rel.length_squared() >= 1.0:
+		return dest
+	var normal := ((position - center) / radius).normalized()
+	if normal == Vector2.ZERO:
+		normal = Vector2.RIGHT
+	var target := (server_pos + standing_offset - center) / radius
+	if target.length_squared() >= 1.0 and target.dot(normal) < 0.98:
+		var side := 1.0 if normal.cross(target) >= 0.0 else -1.0
+		var angle := side * minf(step / (normal.orthogonal() * radius).length(), 0.35)
+		var around := center + normal.rotated(angle) * radius
+		if world_scene.can_walk(around):
+			return around
+	if rel.is_zero_approx() or rel.dot(normal) < 0.0:
+		rel = normal
+	var edge := center + rel.normalized() * radius
+	return edge if world_scene.can_walk(edge) else position
+
+
 func _process(delta: float) -> void:
 	if sprite == null:
 		return
-	# 位置插值（服务端每秒推进，客户端平滑追随）
-	var dist := position.distance_to(server_pos)
-	if dist > 0.6:
-		var step := maxf(MOVE_SPEED * delta, dist * 3.2 * delta)
-		var before := position
-		position = position.move_toward(server_pos, step)
-		_moving = true
-		if facing == "" or dist > 4.0:
-			var dv := server_pos - before
-			if absf(dv.x) > absf(dv.y) and absf(dv.x) > 0.05:
-				facing = "right" if dv.x > 0.0 else "left"
-			elif absf(dv.y) > 0.05 and dist < 40.0:
-				pass
-	else:
-		_moving = false
+	_bump_cooldown = maxf(_bump_cooldown - delta, 0.0)
+	_reaction = maxf(_reaction - delta, 0.0)
+	var local := GameManager.mode == "play" and world_scene != null
+	var talking := false
+	if local:
+		var offset: Vector2 = world_scene.player.position - position
+		if (offset / contact_radius()).length() > 1.32:
+			_in_contact = false
+		talking = GameManager.dialogue_open and GameManager.dialogue_partner == npc_id and offset.length() < 60.0
+		if talking or _reaction > 0.0:
+			_turn(offset)
+	var before := position
+	var goal := server_pos + standing_offset
+	var dist := position.distance_to(goal)
+	if _reaction <= 0.0 and not talking:
+		var step := maxf(MOVE_SPEED, dist * 3.2) * delta
+		var dest := position.move_toward(goal, step) if dist > 0.6 else position
+		position = _avoid_player(dest, step) if local else dest
+	_moving = before.distance_squared_to(position) > 0.0001
+	if _moving:
+		_turn(position - before)
 
 	var kind := "walk" if _moving else "idle"
-	var anim := "%s_%s" % [kind, facing]
+	sprite.flip_h = facing == "left"
+	var anim := "%s_%s" % [kind, "right" if sprite.flip_h else facing]
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
-	if action == "talk":
+	if _reaction > 0.0:
+		var progress := 1.0 - _reaction / _reaction_length
+		var lift := sin(minf(progress * 1.5, 1.0) * PI)
+		sprite.position.y = -24.0 - roundf(8.0 * _reaction_length * lift)
+	elif action == "talk":
 		sprite.position.y = -24.0 + sin(Time.get_ticks_msec() / 160.0) * 1.5
 	elif action == "sleep":
 		sprite.position.y = -24.0 + (1.0 if int(Time.get_ticks_msec() / 700) % 2 == 0 else 0.0)

@@ -72,18 +72,16 @@ func _start_game(mode: String) -> void:
 	if _game_started or _starting:
 		return
 	_starting = true
-	title_screen.set_busy(true)
+	title_screen.begin_entry(mode)
 	var ok: bool = await NetworkManager.ensure_session()
 	if not ok:
-		title_screen.show_error("无法连接小镇服务器，请检查网络后重试")
-		title_screen.set_busy(false)
+		await title_screen.cancel_entry("无法连接小镇服务器，请检查网络后重试")
 		_starting = false
 		return
 	await WorldState.load_characters()
 	var got: bool = await WorldState.refresh_world()
 	if not got:
-		title_screen.show_error("读取世界状态失败，请稍后重试")
-		title_screen.set_busy(false)
+		await title_screen.cancel_entry("读取世界状态失败，请稍后重试")
 		_starting = false
 		return
 	await title_screen.play_transition()

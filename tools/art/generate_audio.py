@@ -179,7 +179,21 @@ def make_sfx(name: str, notes: list[tuple[float, float, float, str]], amp: float
     write_wav(AUDIO / "sfx" / f"{name}.wav", buf)
 
 
+def make_breath() -> None:
+    """A pair of soft, filtered exhalations with a falling voiced component."""
+    buf = [0.0] * int(1.34 * SR)
+    for start, length, pitch, amp in [(0.0, .49, 182, 1.0), (.62, .63, 160, .82)]:
+        add_noise(buf, start, length, amp, seed=pitch, smooth=.91)
+        for i in range(int(length * SR)):
+            t = i / SR
+            env = math.sin(math.pi * t / length) ** 2
+            phase = math.tau * (pitch * t - 28 * t * t)
+            buf[int(start * SR) + i] += amp * .052 * env * math.sin(phase)
+    write_wav(AUDIO / "sfx" / "sfx_breath.wav", buf)
+
+
 def main():
+    make_breath()
     # ---- BGM ----
     am = [57, 60, 64]      # Am
     fmaj = [53, 57, 60]    # F
