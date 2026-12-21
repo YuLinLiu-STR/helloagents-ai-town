@@ -17,10 +17,9 @@ backend/data/smoke.db*
 helloagents-ai-town/.godot/
 *.translation
 
-# 构建产物
+# 构建产物（build/web 不入库；dist/ 下的 Web 发布包入库，便于直接部署）
 build/web/*
 !build/web/.gitkeep
-dist/
 backups/
 
 # 本地代理/会话数据
